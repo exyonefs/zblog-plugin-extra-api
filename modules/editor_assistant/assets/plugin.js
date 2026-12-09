@@ -69,7 +69,6 @@
 
   function sanitizeAlias(value) {
     return String(value)
-      .toLowerCase()
       .replace(/[\s\/\\]+/g, '-')
       .replace(/[^\w\u4e00-\u9fa5-]+/g, '-')
       .replace(/-+/g, '-')
