@@ -37,7 +37,7 @@ $(function() {
     // return;
     let $cmt = $($(this).attr("href"));
     let selector = $(this).attr("class");
-    fnAjax("exyone_extra_api_feed_center", obj, function(data) {
+    fnAjax("exyone_toolkit_feed_center", obj, function(data) {
       // console.log(data);
       if (selector === "cmt-unlock") {
         const cmtURL = data.HomePage.replace(/https?:\/\//g, "");

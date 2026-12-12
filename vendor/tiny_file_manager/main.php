@@ -4,7 +4,7 @@ require_once '../../../../../zb_system/function/c_system_admin.php';
 $zbp->Load();
 $action = 'root';
 if (!$zbp->CheckRights($action)) {$zbp->ShowError(6);die();}
-if (!$zbp->CheckPlugin('exyone_extra_api')) {$zbp->ShowError(48);die();}
+if (!$zbp->CheckPlugin('exyone_toolkit')) {$zbp->ShowError(48);die();}
 
 //Default Configuration
 $CONFIG = '{"lang":"zh","error_reporting":false,"show_hidden":false,"hide_Cols":false,"theme":"light"}';

@@ -1,12 +1,12 @@
 <?php
 /**
- * Extra API 统一缓存层
+ * Exyone 工具箱 统一缓存层
  */
 
-function exyone_extra_api_cache_dir($sub = '')
+function exyone_toolkit_cache_dir($sub = '')
 {
     global $zbp;
-    $base = rtrim($zbp->usersdir, '/\\') . '/cache/exyone_extra_api/';
+    $base = rtrim($zbp->usersdir, '/\\') . '/cache/exyone_toolkit/';
     $dir = $base . ($sub === '' ? '' : trim(str_replace('\\', '/', $sub), '/') . '/');
     if (!is_dir($dir)) {
         @mkdir($dir, 0755, true);
@@ -14,14 +14,14 @@ function exyone_extra_api_cache_dir($sub = '')
     return $dir;
 }
 
-function exyone_extra_api_cache_file($key, $sub = '')
+function exyone_toolkit_cache_file($key, $sub = '')
 {
-    return exyone_extra_api_cache_dir($sub) . md5($key) . '.cache';
+    return exyone_toolkit_cache_dir($sub) . md5($key) . '.cache';
 }
 
-function exyone_extra_api_cache_get($key, $ttl = 3600, $sub = '')
+function exyone_toolkit_cache_get($key, $ttl = 3600, $sub = '')
 {
-    $file = exyone_extra_api_cache_file($key, $sub);
+    $file = exyone_toolkit_cache_file($key, $sub);
     if (!is_readable($file)) {
         return null;
     }
@@ -37,23 +37,23 @@ function exyone_extra_api_cache_get($key, $ttl = 3600, $sub = '')
     return $cached === false ? null : $cached;
 }
 
-function exyone_extra_api_cache_set($key, $value, $ttl = 3600, $sub = '')
+function exyone_toolkit_cache_set($key, $value, $ttl = 3600, $sub = '')
 {
-    $file = exyone_extra_api_cache_file($key, $sub);
+    $file = exyone_toolkit_cache_file($key, $sub);
     return @file_put_contents($file, serialize($value)) !== false;
 }
 
-function exyone_extra_api_cache_delete($key, $sub = '')
+function exyone_toolkit_cache_delete($key, $sub = '')
 {
-    $file = exyone_extra_api_cache_file($key, $sub);
+    $file = exyone_toolkit_cache_file($key, $sub);
     if (is_file($file)) {
         @unlink($file);
     }
 }
 
-function exyone_extra_api_cache_clear($sub = '')
+function exyone_toolkit_cache_clear($sub = '')
 {
-    $dir = exyone_extra_api_cache_dir($sub);
+    $dir = exyone_toolkit_cache_dir($sub);
     if (!is_dir($dir)) {
         return;
     }

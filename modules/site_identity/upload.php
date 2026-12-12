@@ -12,16 +12,16 @@ if (!$zbp->CheckRights('root')) {
     $zbp->ShowError(6);
     die();
 }
-if (!$zbp->CheckPlugin('exyone_extra_api')) {
+if (!$zbp->CheckPlugin('exyone_toolkit')) {
     $zbp->ShowError(48);
     die();
 }
 
-if (!function_exists('exyone_extra_api_path') || !function_exists('exyone_extra_api_url')) {
+if (!function_exists('exyone_toolkit_path') || !function_exists('exyone_toolkit_url')) {
     require_once dirname(__FILE__) . '/../../core/paths.php';
 }
 
-function exyone_extra_api_site_identity_upload_param($key)
+function exyone_toolkit_site_identity_upload_param($key)
 {
     if (function_exists('GetVars')) {
         $value = GetVars($key, 'GET');
@@ -39,17 +39,17 @@ function exyone_extra_api_site_identity_upload_param($key)
     return null;
 }
 
-function exyone_extra_api_site_identity_upload_finish($type, $message)
+function exyone_toolkit_site_identity_upload_finish($type, $message)
 {
     global $zbp;
     $zbp->SetHint($type, $message);
-    Redirect(exyone_extra_api_url('ui/settings.php?section=site_identity'));
+    Redirect(exyone_toolkit_url('ui/settings.php?section=site_identity'));
     exit;
 }
 
-$type = exyone_extra_api_site_identity_upload_param('type');
+$type = exyone_toolkit_site_identity_upload_param('type');
 if ($type !== 'favicon' && $type !== 'apple') {
-    exyone_extra_api_site_identity_upload_finish('bad', '上传类型不正确');
+    exyone_toolkit_site_identity_upload_finish('bad', '上传类型不正确');
 }
 
 $field = ($type === 'favicon') ? 'favicon.ico' : 'apple.png';
@@ -70,14 +70,14 @@ if (isset($_FILES[$field]['tmp_name']) && is_uploaded_file($_FILES[$field]['tmp_
 }
 
 if ($tmpName === '') {
-    exyone_extra_api_site_identity_upload_finish('bad', '未检测到上传文件');
+    exyone_toolkit_site_identity_upload_finish('bad', '未检测到上传文件');
 }
 
 if ($type === 'favicon') {
     $destination = $zbp->path . 'favicon.ico';
     $success = 'Favicon 站标上传成功';
 } else {
-    $destination = exyone_extra_api_path('vendor/site_identity/apple.png');
+    $destination = exyone_toolkit_path('vendor/site_identity/apple.png');
     $success = 'iOS 图标上传成功';
     $directory = dirname($destination);
     if (!is_dir($directory)) {
@@ -86,7 +86,7 @@ if ($type === 'favicon') {
 }
 
 if (!@move_uploaded_file($tmpName, $destination)) {
-    exyone_extra_api_site_identity_upload_finish('bad', '文件写入失败，请检查目录权限');
+    exyone_toolkit_site_identity_upload_finish('bad', '文件写入失败，请检查目录权限');
 }
 
-exyone_extra_api_site_identity_upload_finish('good', $success);
+exyone_toolkit_site_identity_upload_finish('good', $success);

@@ -4,7 +4,7 @@ $zbp->Load();
 
 $action='root';
 if (!$zbp->CheckRights($action)) {$zbp->ShowError(6);die();}
-if (!$zbp->CheckPlugin('exyone_extra_api')) {$zbp->ShowError(48);die();}
+if (!$zbp->CheckPlugin('exyone_toolkit')) {$zbp->ShowError(48);die();}
 
 ZBlogException::$iswarning = false;
 ZBlogException::$isstrict = false;

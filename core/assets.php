@@ -1,11 +1,11 @@
 <?php
 /**
- * Extra API 统一资源注册
+ * Exyone 工具箱 统一资源注册
  * 按 handle 去重，避免多个模块重复注入 head/footer。
  */
 
-if (!isset($GLOBALS['exyone_extra_api_assets'])) {
-    $GLOBALS['exyone_extra_api_assets'] = array(
+if (!isset($GLOBALS['exyone_toolkit_assets'])) {
+    $GLOBALS['exyone_toolkit_assets'] = array(
         'header' => array(),
         'footer' => array(),
         'admin_header' => array(),
@@ -13,27 +13,27 @@ if (!isset($GLOBALS['exyone_extra_api_assets'])) {
     );
 }
 
-function exyone_extra_api_assets_register($handle, $type, $src, $area = 'header', $deps = array())
+function exyone_toolkit_assets_register($handle, $type, $src, $area = 'header', $deps = array())
 {
-    if (!isset($GLOBALS['exyone_extra_api_assets'][$area])) {
+    if (!isset($GLOBALS['exyone_toolkit_assets'][$area])) {
         return;
     }
-    if (isset($GLOBALS['exyone_extra_api_assets'][$area][$handle])) {
+    if (isset($GLOBALS['exyone_toolkit_assets'][$area][$handle])) {
         return;
     }
-    $GLOBALS['exyone_extra_api_assets'][$area][$handle] = array(
+    $GLOBALS['exyone_toolkit_assets'][$area][$handle] = array(
         'type' => $type,
         'src' => $src,
         'deps' => (array)$deps,
     );
 }
 
-function exyone_extra_api_assets_print($area)
+function exyone_toolkit_assets_print($area)
 {
-    if (empty($GLOBALS['exyone_extra_api_assets'][$area])) {
+    if (empty($GLOBALS['exyone_toolkit_assets'][$area])) {
         return;
     }
-    foreach ($GLOBALS['exyone_extra_api_assets'][$area] as $asset) {
+    foreach ($GLOBALS['exyone_toolkit_assets'][$area] as $asset) {
         if (substr($asset['src'], 0, 1) === '<') {
             echo $asset['src'] . "\r\n";
             continue;
@@ -48,27 +48,27 @@ function exyone_extra_api_assets_print($area)
     }
 }
 
-function exyone_extra_api_assets_header()
+function exyone_toolkit_assets_header()
 {
-    exyone_extra_api_assets_print('header');
+    exyone_toolkit_assets_print('header');
 }
 
-function exyone_extra_api_assets_footer()
+function exyone_toolkit_assets_footer()
 {
-    exyone_extra_api_assets_print('footer');
+    exyone_toolkit_assets_print('footer');
 }
 
-function exyone_extra_api_assets_admin_header()
+function exyone_toolkit_assets_admin_header()
 {
-    exyone_extra_api_assets_print('admin_header');
+    exyone_toolkit_assets_print('admin_header');
 }
 
-function exyone_extra_api_assets_admin_footer()
+function exyone_toolkit_assets_admin_footer()
 {
-    exyone_extra_api_assets_print('admin_footer');
+    exyone_toolkit_assets_print('admin_footer');
 }
 
-function exyone_extra_api_assets_has($handle, $area = 'header')
+function exyone_toolkit_assets_has($handle, $area = 'header')
 {
-    return isset($GLOBALS['exyone_extra_api_assets'][$area][$handle]);
+    return isset($GLOBALS['exyone_toolkit_assets'][$area][$handle]);
 }

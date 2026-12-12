@@ -1,10 +1,10 @@
 <?php
 /**
- * Extra API 统一配置层
- * 所有模块共用 Config('exyone_extra_api')，键名使用 "模块.字段" 形式。
+ * Exyone 工具箱 统一配置层
+ * 所有模块共用 Config('exyone_toolkit')，键名使用 "模块.字段" 形式。
  */
 
-function exyone_extra_api_cfg_sections()
+function exyone_toolkit_cfg_sections()
 {
     return array(
         'system' => array(
@@ -31,19 +31,6 @@ function exyone_extra_api_cfg_sections()
                 array('key' => 'pangu_enabled', 'label' => '自动 Pangu 混排', 'type' => 'checkbox', 'default' => 0),
                 array('key' => 'highlight_enabled', 'label' => '自动代码高亮', 'type' => 'checkbox', 'default' => 0),
                 array('key' => 'highlight_theme', 'label' => '高亮主题', 'type' => 'select', 'default' => 'light', 'options' => array('light' => '浅色', 'dark' => '深色')),
-            ),
-        ),
-        'output_optimizer' => array(
-            'label' => '输出优化',
-            'desc' => '全站唯一 HTML 压缩管线，合并原 HTML_Compression 与 extra-api 压缩',
-            'fields' => array(
-                array('key' => 'enabled', 'label' => '启用输出优化', 'type' => 'checkbox', 'default' => 1),
-                array('key' => 'minify_enabled', 'label' => '启用 HTML 压缩', 'type' => 'checkbox', 'default' => 1),
-                array('key' => 'keyword_replace', 'label' => '关键词替换（每行 原词===新词）', 'type' => 'textarea', 'default' => ''),
-                array('key' => 'minify_css', 'label' => '压缩内联 CSS', 'type' => 'checkbox', 'default' => 1),
-                array('key' => 'minify_js', 'label' => '压缩内联 JS', 'type' => 'checkbox', 'default' => 1),
-                array('key' => 'skip_feed', 'label' => '跳过 Feed 页面', 'type' => 'checkbox', 'default' => 1),
-                array('key' => 'exclude_paths', 'label' => '排除路径（每行一个，匹配 REQUEST_URI）', 'type' => 'textarea', 'default' => "/zb_system/\r\n/zb_users/admin/\r\n/zb_users/plugin/\r\n/ajax.php"),
             ),
         ),
         'feed_center' => array(
@@ -99,28 +86,15 @@ function exyone_extra_api_cfg_sections()
                 array('key' => 'aucode', 'label' => '授权码', 'type' => 'text', 'default' => ''),
             ),
         ),
-        'media_lightbox' => array(
-            'label' => '媒体灯箱',
-            'desc' => '正文图片 fancyBox 灯箱',
-            'fields' => array(
-                array('key' => 'enabled', 'label' => '启用媒体灯箱', 'type' => 'checkbox', 'default' => 1),
-                array('key' => 'gallery', 'label' => '图库分组名', 'type' => 'text', 'default' => 'images'),
-                array('key' => 'selector', 'label' => '图片选择器', 'type' => 'text', 'default' => 'img'),
-            ),
-        ),
         'site_identity' => array(
             'label' => '站点身份',
-            'desc' => '站点图标与会员头像统一展示',
+            'desc' => '站点图标展示',
             'fields' => array(
                 array('key' => 'enabled', 'label' => '启用站点身份', 'type' => 'checkbox', 'default' => 1),
                 array('key' => 'favicon_enabled', 'label' => '启用站点 favicon', 'type' => 'checkbox', 'default' => 0),
-                array('key' => 'favicon_code', 'label' => 'favicon head 代码', 'type' => 'textarea', 'default' => '<link rel="shortcut icon" href="{$host}zb_users/plugin/exyone_extra_api/vendor/site_identity/favicon.ico" type="image/x-icon">'),
+                array('key' => 'favicon_code', 'label' => 'favicon head 代码', 'type' => 'textarea', 'default' => '<link rel="shortcut icon" href="{$host}zb_users/plugin/exyone_toolkit/vendor/site_identity/favicon.ico" type="image/x-icon">'),
                 array('key' => 'apple_enabled', 'label' => '启用苹果触摸图标', 'type' => 'checkbox', 'default' => 1),
-                array('key' => 'apple_code', 'label' => '苹果图标 head 代码', 'type' => 'textarea', 'default' => '<link rel="apple-touch-icon" href="{$host}zb_users/plugin/exyone_extra_api/vendor/site_identity/apple.png">'),
-                array('key' => 'avatar_enabled', 'label' => '启用会员头像', 'type' => 'checkbox', 'default' => 1),
-                array('key' => 'avatar_prefer_upload', 'label' => '优先使用本地上传头像', 'type' => 'checkbox', 'default' => 1),
-                array('key' => 'avatar_default', 'label' => '默认头像样式', 'type' => 'text', 'default' => 'letter1'),
-                array('key' => 'avatar_size', 'label' => '头像尺寸', 'type' => 'number', 'default' => 60),
+                array('key' => 'apple_code', 'label' => '苹果图标 head 代码', 'type' => 'textarea', 'default' => '<link rel="apple-touch-icon" href="{$host}zb_users/plugin/exyone_toolkit/vendor/site_identity/apple.png">'),
             ),
         ),
         'editor_assistant' => array(
@@ -152,18 +126,6 @@ function exyone_extra_api_cfg_sections()
                 array('key' => 'reorder_editor', 'label' => '调整编辑器布局', 'type' => 'checkbox', 'default' => 1),
             ),
         ),
-        'id_recycler' => array(
-            'label' => 'ID 回收',
-            'desc' => '新建内容时复用数据库空缺 ID',
-            'fields' => array(
-                array('key' => 'enabled', 'label' => '启用 ID 回收', 'type' => 'checkbox', 'default' => 1),
-                array('key' => 'post', 'label' => '文章', 'type' => 'checkbox', 'default' => 0),
-                array('key' => 'category', 'label' => '分类', 'type' => 'checkbox', 'default' => 0),
-                array('key' => 'tag', 'label' => '标签', 'type' => 'checkbox', 'default' => 0),
-                array('key' => 'comment', 'label' => '评论', 'type' => 'checkbox', 'default' => 0),
-                array('key' => 'member', 'label' => '用户', 'type' => 'checkbox', 'default' => 0),
-            ),
-        ),
         'database_console' => array(
             'label' => '数据库控制台',
             'desc' => 'Adminer 数据库管理',
@@ -189,10 +151,10 @@ function exyone_extra_api_cfg_sections()
     );
 }
 
-function exyone_extra_api_cfg_defaults()
+function exyone_toolkit_cfg_defaults()
 {
     $defaults = array();
-    foreach (exyone_extra_api_cfg_sections() as $section => $def) {
+    foreach (exyone_toolkit_cfg_sections() as $section => $def) {
         foreach ($def['fields'] as $field) {
             $defaults[$section . '.' . $field['key']] = $field['default'];
         }
@@ -206,24 +168,24 @@ function exyone_extra_api_cfg_defaults()
  * 因此带 "." 的逻辑键必须先映射成只含 [0-9A-Za-z_-] 的存储键，
  * 否则写入与读取的键名不一致，保存后仍会读到默认值。
  */
-function exyone_extra_api_cfg_storage_key($key)
+function exyone_toolkit_cfg_storage_key($key)
 {
     return preg_replace('/[^0-9A-Za-z_-]/', '_', (string)$key);
 }
 
-function exyone_extra_api_cfg_get($key, $default = null)
+function exyone_toolkit_cfg_get($key, $default = null)
 {
     global $zbp;
     $logicalKey = (string)$key;
-    $defaults = exyone_extra_api_cfg_defaults();
+    $defaults = exyone_toolkit_cfg_defaults();
     if ($default === null && array_key_exists($logicalKey, $defaults)) {
         $default = $defaults[$logicalKey];
     }
     if (!isset($zbp) || !is_object($zbp)) {
         return $default;
     }
-    $key = exyone_extra_api_cfg_storage_key($logicalKey);
-    $name = 'exyone_extra_api';
+    $key = exyone_toolkit_cfg_storage_key($logicalKey);
+    $name = 'exyone_toolkit';
     if (method_exists($zbp, 'HasConfig') && !$zbp->HasConfig($name)) {
         return $default;
     }
@@ -239,40 +201,37 @@ function exyone_extra_api_cfg_get($key, $default = null)
     return $default;
 }
 
-function exyone_extra_api_cfg_set($key, $value)
+function exyone_toolkit_cfg_set($key, $value)
 {
     global $zbp;
     if (!isset($zbp) || !is_object($zbp)) {
         return;
     }
-    $cfg = $zbp->Config('exyone_extra_api');
-    $cfg->{exyone_extra_api_cfg_storage_key($key)} = $value;
+    $cfg = $zbp->Config('exyone_toolkit');
+    $cfg->{exyone_toolkit_cfg_storage_key($key)} = $value;
 }
 
-function exyone_extra_api_cfg_save()
+function exyone_toolkit_cfg_save()
 {
     global $zbp;
     if (isset($zbp) && is_object($zbp)) {
-        $zbp->SaveConfig('exyone_extra_api');
+        $zbp->SaveConfig('exyone_toolkit');
     }
 }
 
-function exyone_extra_api_cfg_module_enabled($module)
+function exyone_toolkit_cfg_module_enabled($module)
 {
-    return exyone_extra_api_cfg_get($module . '.enabled', 1) == 1;
+    return exyone_toolkit_cfg_get($module . '.enabled', 1) == 1;
 }
 
-function exyone_extra_api_cfg_bool($value)
+function exyone_toolkit_cfg_bool($value)
 {
     return ($value === true || $value === 1 || $value === '1' || $value === 'true' || $value === 'on') ? '1' : '0';
 }
 
-function exyone_extra_api_cfg_legacy_map()
+function exyone_toolkit_cfg_legacy_map()
 {
     return array(
-        'HTML_Compression' => array(
-            'keyword_replace' => 'output_optimizer.keyword_replace',
-        ),
         'cmt2rss' => array(
             'allowlist' => 'feed_center.allowlist',
         ),
@@ -304,18 +263,6 @@ function exyone_extra_api_cfg_legacy_map()
             'changeurl' => 'image_thumbnails.changeurl',
             'aucode' => 'image_thumbnails.aucode',
         ),
-        'usebreakid' => array(
-            'post' => 'id_recycler.post',
-            'category' => 'id_recycler.category',
-            'tag' => 'id_recycler.tag',
-            'comment' => 'id_recycler.comment',
-            'member' => 'id_recycler.member',
-        ),
-        'WeAvatar' => array(
-            'perfer_upload' => 'site_identity.avatar_prefer_upload',
-            'default_avatar' => 'site_identity.avatar_default',
-            'avatar_size' => 'site_identity.avatar_size',
-        ),
         'erx_Favicon' => array(
             'favicon' => 'site_identity.favicon_enabled',
             'favcode' => 'site_identity.favicon_code',
@@ -325,17 +272,17 @@ function exyone_extra_api_cfg_legacy_map()
     );
 }
 
-function exyone_extra_api_cfg_migrate_legacy()
+function exyone_toolkit_cfg_migrate_legacy()
 {
     global $zbp;
     if (!isset($zbp) || !is_object($zbp)) {
         return;
     }
-    if (exyone_extra_api_cfg_get('system.migration_version', 0) >= 1) {
+    if (exyone_toolkit_cfg_get('system.migration_version', 0) >= 1) {
         return;
     }
-    $defaults = exyone_extra_api_cfg_defaults();
-    foreach (exyone_extra_api_cfg_legacy_map() as $oldSection => $map) {
+    $defaults = exyone_toolkit_cfg_defaults();
+    foreach (exyone_toolkit_cfg_legacy_map() as $oldSection => $map) {
         if (!method_exists($zbp, 'HasConfig') || !$zbp->HasConfig($oldSection)) {
             continue;
         }
@@ -349,14 +296,14 @@ function exyone_extra_api_cfg_migrate_legacy()
                 continue;
             }
             if (isset($defaults[$newKey]) && is_numeric($defaults[$newKey]) && !is_numeric($value)) {
-                $value = exyone_extra_api_cfg_bool($value);
+                $value = exyone_toolkit_cfg_bool($value);
             }
-            exyone_extra_api_cfg_set($newKey, $value);
+            exyone_toolkit_cfg_set($newKey, $value);
         }
         if (method_exists($zbp, 'DelConfig')) {
             $zbp->DelConfig($oldSection);
         }
     }
-    exyone_extra_api_cfg_set('system.migration_version', 1);
-    exyone_extra_api_cfg_save();
+    exyone_toolkit_cfg_set('system.migration_version', 1);
+    exyone_toolkit_cfg_save();
 }
