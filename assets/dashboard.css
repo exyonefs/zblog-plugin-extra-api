@@ -15,7 +15,7 @@
 }
 
 /* --- 顶部标签栏：仅靠一条底线与 2px 当前项 --- */
-.extra-api-tabs {
+.exyone-extra-api-tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 0 20px;
@@ -24,7 +24,7 @@
     border-bottom: 1px solid var(--xa-rule);
 }
 
-.extra-api-tab {
+.exyone-extra-api-tab {
     margin: 0 0 -1px;
     padding: 0 0 8px;
     border-bottom: 2px solid transparent;
@@ -38,25 +38,25 @@
     transition: color 200ms, border-color 200ms;
 }
 
-.extra-api-tab:hover {
+.exyone-extra-api-tab:hover {
     color: var(--xa-blue) !important;
     border-bottom-color: var(--xa-blue);
 }
 
-.extra-api-tab-active,
-.extra-api-tab-active:hover {
+.exyone-extra-api-tab-active,
+.exyone-extra-api-tab-active:hover {
     color: var(--xa-ink) !important;
     border-bottom-color: var(--xa-ink);
     font-weight: 600;
 }
 
-.extra-api-tab:focus-visible {
+.exyone-extra-api-tab:focus-visible {
     outline: 2px solid var(--xa-blue);
     outline-offset: 2px;
 }
 
 /* --- 模块表：booktabs，只有上下两条 2px 与行间 hairline --- */
-#divMain2 table.extra-api-table {
+#divMain2 table.exyone-extra-api-table {
     width: 100%;
     margin: 0 0 32px;
     border: 0;
@@ -64,7 +64,7 @@
     background: var(--xa-paper);
 }
 
-#divMain2 table.extra-api-table th {
+#divMain2 table.exyone-extra-api-table th {
     padding: 8px 12px;
     border: 0;
     border-top: 2px solid var(--xa-ink);
@@ -78,7 +78,7 @@
     text-align: left;
 }
 
-#divMain2 table.extra-api-table td {
+#divMain2 table.exyone-extra-api-table td {
     padding: 14px 16px;
     border: 0;
     border-bottom: 1px solid var(--xa-rule);
@@ -90,20 +90,20 @@
     vertical-align: top;
 }
 
-#divMain2 table.extra-api-table tbody tr:last-child td {
+#divMain2 table.exyone-extra-api-table tbody tr:last-child td {
     border-bottom: 2px solid var(--xa-ink);
 }
 
-#divMain2 table.extra-api-table .extra-api-col-action {
+#divMain2 table.exyone-extra-api-table .exyone-extra-api-col-action {
     text-align: right;
     white-space: nowrap;
 }
 
-.extra-api-table-title {
+.exyone-extra-api-table-title {
     font-weight: 600;
 }
 
-.extra-api-table-icon {
+.exyone-extra-api-table-icon {
     width: 16px;
     height: 16px;
     margin-right: 8px;
@@ -111,14 +111,14 @@
     filter: grayscale(1);
 }
 
-.extra-api-table-desc {
+.exyone-extra-api-table-desc {
     margin-top: 6px;
     font-size: 14px;
     line-height: 1.6;
     color: var(--xa-muted);
 }
 
-.extra-api-id {
+.exyone-extra-api-id {
     margin-left: 8px;
     font-family: Consolas, Monaco, monospace;
     font-size: 12px;
@@ -127,7 +127,7 @@
     letter-spacing: 0;
 }
 
-.extra-api-muted {
+.exyone-extra-api-muted {
     font-family: var(--xa-sans);
     font-size: 12px;
     font-weight: 500;
@@ -136,7 +136,7 @@
 }
 
 /* --- 操作：细描边小按钮 + 蓝色文字链接 --- */
-.extra-api-btn {
+.exyone-extra-api-btn {
     display: inline-block;
     padding: 6px 14px;
     background: var(--xa-paper);
@@ -152,18 +152,18 @@
     transition: border-color 200ms, color 200ms;
 }
 
-.extra-api-btn:hover {
+.exyone-extra-api-btn:hover {
     border-color: var(--xa-blue);
     color: var(--xa-blue) !important;
     text-decoration: none !important;
 }
 
-.extra-api-btn:focus-visible {
+.exyone-extra-api-btn:focus-visible {
     outline: 2px solid var(--xa-blue);
     outline-offset: 2px;
 }
 
-.extra-api-link {
+.exyone-extra-api-link {
     color: var(--xa-blue) !important;
     font-family: var(--xa-sans);
     font-size: 12px;
@@ -172,20 +172,20 @@
     text-decoration: none !important;
 }
 
-.extra-api-btn + .extra-api-link {
+.exyone-extra-api-btn + .exyone-extra-api-link {
     margin-left: 12px;
 }
 
-.extra-api-link:hover {
+.exyone-extra-api-link:hover {
     text-decoration: underline !important;
 }
 
-.extra-api-link:focus-visible {
+.exyone-extra-api-link:focus-visible {
     outline: 2px solid var(--xa-blue);
     outline-offset: 2px;
 }
 
-.extra-api-actions {
+.exyone-extra-api-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
@@ -196,7 +196,7 @@
 }
 
 /* --- 设置字段：同样是 booktabs，上下 2px、行间 hairline --- */
-#divMain2 .extra-api-panel {
+#divMain2 .exyone-extra-api-panel {
     margin: 0 0 32px;
     padding: 0;
     background: var(--xa-paper);
@@ -206,18 +206,18 @@
     border-radius: 0;
 }
 
-#divMain2 .extra-api-field {
+#divMain2 .exyone-extra-api-field {
     display: flex;
     gap: 24px;
     padding: 14px 12px;
     border-bottom: 1px solid var(--xa-rule);
 }
 
-#divMain2 .extra-api-field:last-child {
+#divMain2 .exyone-extra-api-field:last-child {
     border-bottom: 0;
 }
 
-#divMain2 .extra-api-field-label {
+#divMain2 .exyone-extra-api-field-label {
     flex: 0 0 220px;
     width: 220px;
     padding-top: 4px;
@@ -229,7 +229,7 @@
     line-height: 1.4;
 }
 
-#divMain2 .extra-api-field-control {
+#divMain2 .exyone-extra-api-field-control {
     flex: 1;
     min-width: 0;
     color: var(--xa-ink);
@@ -237,10 +237,10 @@
     font-size: 15px;
 }
 
-#divMain2 .extra-api-field-control input[type="text"],
-#divMain2 .extra-api-field-control input[type="number"],
-#divMain2 .extra-api-field-control select,
-#divMain2 .extra-api-field-control textarea {
+#divMain2 .exyone-extra-api-field-control input[type="text"],
+#divMain2 .exyone-extra-api-field-control input[type="number"],
+#divMain2 .exyone-extra-api-field-control select,
+#divMain2 .exyone-extra-api-field-control textarea {
     width: 100%;
     max-width: 520px;
     box-sizing: border-box;
@@ -256,30 +256,30 @@
     transition: border-color 200ms;
 }
 
-#divMain2 .extra-api-field-control input[type="text"]:focus,
-#divMain2 .extra-api-field-control input[type="number"]:focus,
-#divMain2 .extra-api-field-control select:focus,
-#divMain2 .extra-api-field-control textarea:focus {
+#divMain2 .exyone-extra-api-field-control input[type="text"]:focus,
+#divMain2 .exyone-extra-api-field-control input[type="number"]:focus,
+#divMain2 .exyone-extra-api-field-control select:focus,
+#divMain2 .exyone-extra-api-field-control textarea:focus {
     border-color: var(--xa-blue);
     outline: 1px solid var(--xa-blue);
     outline-offset: 0;
 }
 
-#divMain2 .extra-api-field-control textarea {
+#divMain2 .exyone-extra-api-field-control textarea {
     min-height: 120px;
     font-family: Consolas, Monaco, monospace;
     line-height: 1.6;
     resize: vertical;
 }
 
-#divMain2 .extra-api-field-control input[type="checkbox"] {
+#divMain2 .exyone-extra-api-field-control input[type="checkbox"] {
     width: 16px;
     height: 16px;
     margin-top: 3px;
     accent-color: var(--xa-blue);
 }
 
-.extra-api-readonly {
+.exyone-extra-api-readonly {
     display: inline-block;
     padding: 4px 8px;
     background: var(--xa-block);
@@ -291,7 +291,7 @@
 }
 
 /* --- 占位符速查表：紧凑版 booktabs，跟着字段行内缩进 --- */
-#divMain2 .extra-api-token-table {
+#divMain2 .exyone-extra-api-token-table {
     width: 100%;
     max-width: 520px;
     margin: 0;
@@ -300,7 +300,7 @@
     background: transparent;
 }
 
-#divMain2 .extra-api-token-table th {
+#divMain2 .exyone-extra-api-token-table th {
     padding: 4px 8px;
     border: 0;
     border-bottom: 1px solid var(--xa-rule);
@@ -313,7 +313,7 @@
     text-align: left;
 }
 
-#divMain2 .extra-api-token-table td {
+#divMain2 .exyone-extra-api-token-table td {
     padding: 6px 8px;
     border: 0;
     border-bottom: 1px solid var(--xa-rule);
@@ -325,23 +325,23 @@
     vertical-align: top;
 }
 
-#divMain2 .extra-api-token-table tbody tr:last-child td {
+#divMain2 .exyone-extra-api-token-table tbody tr:last-child td {
     border-bottom: 0;
 }
 
-#divMain2 .extra-api-token-table code {
+#divMain2 .exyone-extra-api-token-table code {
     font-family: Consolas, Monaco, monospace;
     font-size: 12px;
     color: var(--xa-blue);
 }
 
 /* --- 提交按钮：学术蓝实心，hover 反白 --- */
-#divMain2 .extra-api-submit {
+#divMain2 .exyone-extra-api-submit {
     margin: 0 0 32px;
     padding: 0;
 }
 
-#divMain2 .extra-api-submit .button {
+#divMain2 .exyone-extra-api-submit .button {
     height: auto;
     padding: 8px 20px;
     background: var(--xa-blue);
@@ -359,18 +359,18 @@
     transition: background-color 200ms, color 200ms;
 }
 
-#divMain2 .extra-api-submit .button:hover {
+#divMain2 .exyone-extra-api-submit .button:hover {
     background: var(--xa-paper);
     color: var(--xa-blue);
 }
 
-#divMain2 .extra-api-submit .button:focus-visible {
+#divMain2 .exyone-extra-api-submit .button:focus-visible {
     outline: 2px solid var(--xa-blue);
     outline-offset: 2px;
 }
 
 /* --- 保存提示：屏幕中央弹窗，只保留一个关闭按钮 --- */
-.extra-api-hint-modal {
+.exyone-extra-api-hint-modal {
     position: fixed !important;
     top: 50% !important;
     left: 50% !important;
@@ -396,7 +396,7 @@
 }
 
 /* 外层容器只负责承载，不再保留顶部横幅的底色与占位 */
-.extra-api-hint-host {
+.exyone-extra-api-hint-host {
     position: static !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -406,7 +406,7 @@
 }
 
 /* 抵消 Z-Blog 原提示条的内边距、底色与图标 */
-.extra-api-hint-modal .hint {
+.exyone-extra-api-hint-modal .hint {
     margin: 0 !important;
     padding: 0 !important;
     background: transparent !important;
@@ -417,7 +417,7 @@
     text-align: center;
 }
 
-.extra-api-hint-modal p {
+.exyone-extra-api-hint-modal p {
     margin: 0 0 8px !important;
     padding: 0 !important;
     background: transparent !important;
@@ -428,11 +428,11 @@
     text-align: center;
 }
 
-.extra-api-hint-modal p:last-child {
+.exyone-extra-api-hint-modal p:last-child {
     margin-bottom: 0 !important;
 }
 
-.extra-api-hint-close {
+.exyone-extra-api-hint-close {
     position: absolute;
     top: 8px;
     right: 8px;
@@ -449,74 +449,74 @@
     cursor: pointer;
 }
 
-.extra-api-hint-close:hover {
+.exyone-extra-api-hint-close:hover {
     background: var(--xa-block);
     color: var(--xa-ink);
 }
 
-.extra-api-hint-close:focus-visible {
+.exyone-extra-api-hint-close:focus-visible {
     outline: 2px solid var(--xa-blue);
     outline-offset: 2px;
 }
 
 /* --- 窄屏：字段与表格改为堆叠，不加圆角也不加阴影 --- */
 @media (max-width: 720px) {
-    .extra-api-tabs {
+    .exyone-extra-api-tabs {
         gap: 0 16px;
     }
 
-    .extra-api-hint-modal {
+    .exyone-extra-api-hint-modal {
         padding: 24px !important;
     }
 
-    #divMain2 .extra-api-field {
+    #divMain2 .exyone-extra-api-field {
         display: block;
     }
 
-    #divMain2 .extra-api-field-label {
+    #divMain2 .exyone-extra-api-field-label {
         flex: none;
         width: auto;
         padding: 0 0 8px;
     }
 
-    #divMain2 .extra-api-field-control input[type="text"],
-    #divMain2 .extra-api-field-control input[type="number"],
-    #divMain2 .extra-api-field-control select,
-    #divMain2 .extra-api-field-control textarea {
+    #divMain2 .exyone-extra-api-field-control input[type="text"],
+    #divMain2 .exyone-extra-api-field-control input[type="number"],
+    #divMain2 .exyone-extra-api-field-control select,
+    #divMain2 .exyone-extra-api-field-control textarea {
         max-width: 100%;
     }
 
-    #divMain2 table.extra-api-table thead {
+    #divMain2 table.exyone-extra-api-table thead {
         display: none;
     }
 
-    #divMain2 table.extra-api-table,
-    #divMain2 table.extra-api-table tbody,
-    #divMain2 table.extra-api-table tr,
-    #divMain2 table.extra-api-table td {
+    #divMain2 table.exyone-extra-api-table,
+    #divMain2 table.exyone-extra-api-table tbody,
+    #divMain2 table.exyone-extra-api-table tr,
+    #divMain2 table.exyone-extra-api-table td {
         display: block;
         width: auto;
     }
 
-    #divMain2 table.extra-api-table tr {
+    #divMain2 table.exyone-extra-api-table tr {
         padding: 12px 0;
         border-top: 1px solid var(--xa-rule);
     }
 
-    #divMain2 table.extra-api-table tbody tr:first-child {
+    #divMain2 table.exyone-extra-api-table tbody tr:first-child {
         border-top: 0;
     }
 
-    #divMain2 table.extra-api-table td {
+    #divMain2 table.exyone-extra-api-table td {
         padding: 2px 0;
         border: 0;
     }
 
-    #divMain2 table.extra-api-table tbody tr:last-child {
+    #divMain2 table.exyone-extra-api-table tbody tr:last-child {
         border-bottom: 2px solid var(--xa-ink);
     }
 
-    #divMain2 table.extra-api-table .extra-api-col-action {
+    #divMain2 table.exyone-extra-api-table .exyone-extra-api-col-action {
         padding-top: 10px;
         text-align: left;
         white-space: normal;
@@ -524,12 +524,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .extra-api-tab,
-    .extra-api-btn,
-    #divMain2 .extra-api-field-control input,
-    #divMain2 .extra-api-field-control select,
-    #divMain2 .extra-api-field-control textarea,
-    #divMain2 .extra-api-submit .button {
+    .exyone-extra-api-tab,
+    .exyone-extra-api-btn,
+    #divMain2 .exyone-extra-api-field-control input,
+    #divMain2 .exyone-extra-api-field-control select,
+    #divMain2 .exyone-extra-api-field-control textarea,
+    #divMain2 .exyone-extra-api-submit .button {
         transition: none;
     }
 }

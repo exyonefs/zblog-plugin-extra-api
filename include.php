@@ -1,25 +1,25 @@
 <?php
 #注册插件
-RegisterPlugin("extra_api", "ActivePlugin_extra_api");
+RegisterPlugin("exyone_extra_api", "ActivePlugin_exyone_extra_api");
 
 require_once __DIR__ . '/bootstrap.php';
 
-function ActivePlugin_extra_api()
+function ActivePlugin_exyone_extra_api()
 {
-    extra_api_active_modules();
+    exyone_extra_api_active_modules();
 }
 
-function InstallPlugin_extra_api()
+function InstallPlugin_exyone_extra_api()
 {
-    extra_api_install_modules();
+    exyone_extra_api_install_modules();
 }
 
-function UninstallPlugin_extra_api()
+function UninstallPlugin_exyone_extra_api()
 {
-    extra_api_uninstall_modules();
+    exyone_extra_api_uninstall_modules();
 }
 
-function UpdatePlugin_extra_api()
+function UpdatePlugin_exyone_extra_api()
 {
-    extra_api_update_modules();
+    exyone_extra_api_update_modules();
 }

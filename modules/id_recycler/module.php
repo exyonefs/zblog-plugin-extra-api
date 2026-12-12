@@ -1,15 +1,15 @@
 <?php
 /**
  * ID 回收模块：移植旧 usebreakid 的查空缺 ID 与占位行逻辑。
- * 配置统一走 extra_api_cfg_get('id_recycler.*')，兼容 PHP 5.6。
+ * 配置统一走 exyone_extra_api_cfg_get('id_recycler.*')，兼容 PHP 5.6。
  */
 
-function extra_api_id_recycler_register_assets()
+function exyone_extra_api_id_recycler_register_assets()
 {
     // 本模块无需注册资源。
 }
 
-function extra_api_id_recycler_table_enabled($table)
+function exyone_extra_api_id_recycler_table_enabled($table)
 {
     $map = array(
         'Post' => 'post',
@@ -21,47 +21,47 @@ function extra_api_id_recycler_table_enabled($table)
     if (!isset($map[$table])) {
         return false;
     }
-    return extra_api_cfg_module_enabled('id_recycler')
-        && extra_api_cfg_get('id_recycler.' . $map[$table], 0) == 1;
+    return exyone_extra_api_cfg_module_enabled('id_recycler')
+        && exyone_extra_api_cfg_get('id_recycler.' . $map[$table], 0) == 1;
 }
 
-function extra_api_id_recycler_post_save($post)
+function exyone_extra_api_id_recycler_post_save($post)
 {
-    if (extra_api_id_recycler_table_enabled('Post')) {
-        extra_api_id_recycler_apply($post, 'Post');
+    if (exyone_extra_api_id_recycler_table_enabled('Post')) {
+        exyone_extra_api_id_recycler_apply($post, 'Post');
     }
 }
 
-function extra_api_id_recycler_category_save($cate)
+function exyone_extra_api_id_recycler_category_save($cate)
 {
-    if (extra_api_id_recycler_table_enabled('Category')) {
-        extra_api_id_recycler_apply($cate, 'Category');
+    if (exyone_extra_api_id_recycler_table_enabled('Category')) {
+        exyone_extra_api_id_recycler_apply($cate, 'Category');
     }
 }
 
-function extra_api_id_recycler_tag_save($tag)
+function exyone_extra_api_id_recycler_tag_save($tag)
 {
-    if (extra_api_id_recycler_table_enabled('Tag')) {
-        extra_api_id_recycler_apply($tag, 'Tag');
+    if (exyone_extra_api_id_recycler_table_enabled('Tag')) {
+        exyone_extra_api_id_recycler_apply($tag, 'Tag');
     }
 }
 
-function extra_api_id_recycler_comment_save($cmt)
+function exyone_extra_api_id_recycler_comment_save($cmt)
 {
-    if (extra_api_id_recycler_table_enabled('Comment')) {
-        extra_api_id_recycler_apply($cmt, 'Comment');
+    if (exyone_extra_api_id_recycler_table_enabled('Comment')) {
+        exyone_extra_api_id_recycler_apply($cmt, 'Comment');
     }
 }
 
-function extra_api_id_recycler_member_save($member)
+function exyone_extra_api_id_recycler_member_save($member)
 {
-    if (extra_api_id_recycler_table_enabled('Member')) {
-        extra_api_id_recycler_apply($member, 'Member');
+    if (exyone_extra_api_id_recycler_table_enabled('Member')) {
+        exyone_extra_api_id_recycler_apply($member, 'Member');
     }
 }
 
 /** 新建对象未指定 ID 时复用空缺 ID，并先插入占位行。 */
-function extra_api_id_recycler_apply($object, $table)
+function exyone_extra_api_id_recycler_apply($object, $table)
 {
     global $zbp;
 
@@ -71,21 +71,21 @@ function extra_api_id_recycler_apply($object, $table)
     $fieldID = $zbp->datainfo[$table]['ID'][0];
 
     if (empty($object->ID)) {
-        $r = extra_api_id_recycler_get_min_max_id($table, $fieldID);
+        $r = exyone_extra_api_id_recycler_get_min_max_id($table, $fieldID);
         if ($r[0] > 1 || !$r[0]) {
             $object->ID = 1;
-        } elseif ($id = (int)extra_api_id_recycler_get_min_gap_id($table, $fieldID)) {
+        } elseif ($id = (int)exyone_extra_api_id_recycler_get_min_gap_id($table, $fieldID)) {
             $object->ID = $id;
         }
 
         if ($object->ID) {
-            extra_api_id_recycler_create_new_data($table, $fieldID, $object->ID);
+            exyone_extra_api_id_recycler_create_new_data($table, $fieldID, $object->ID);
         }
     }
 }
 
 /** 查询第一个空缺 ID。 */
-function extra_api_id_recycler_get_min_gap_id($table, $field)
+function exyone_extra_api_id_recycler_get_min_gap_id($table, $field)
 {
     global $zbp;
     if (!isset($zbp->table[$table])) {
@@ -106,7 +106,7 @@ function extra_api_id_recycler_get_min_gap_id($table, $field)
 }
 
 /** 按表结构填充默认值，插入占位行以占用目标 ID。 */
-function extra_api_id_recycler_create_new_data($table, $fieldID, $id)
+function exyone_extra_api_id_recycler_create_new_data($table, $fieldID, $id)
 {
     global $zbp;
     if (!isset($zbp->datainfo[$table]) || !isset($zbp->table[$table])) {
@@ -131,7 +131,7 @@ function extra_api_id_recycler_create_new_data($table, $fieldID, $id)
 }
 
 /** 查询表中最小与最大 ID。 */
-function extra_api_id_recycler_get_min_max_id($table, $fieldID)
+function exyone_extra_api_id_recycler_get_min_max_id($table, $fieldID)
 {
     global $zbp;
     if (!isset($zbp->table[$table])) {

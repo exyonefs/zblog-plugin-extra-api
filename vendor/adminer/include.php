@@ -10,5 +10,5 @@ function UninstallPlugin_adminer() {}
 
 function adminer_Admin_TopMenu(&$m){
     global $bloghost;
-    array_unshift($m, MakeTopMenu("root",'<img src="'.$bloghost.'zb_users/plugin/extra_api/vendor/adminer/favicon.ico" style="margin:-3px 2px 0 -2px;vertical-align:middle;width:16px;"> 数据库管理',$bloghost."zb_users/plugin/extra_api/vendor/adminer/main.php","_blank","topmenu_adminer"));
+    array_unshift($m, MakeTopMenu("root",'<img src="'.$bloghost.'zb_users/plugin/exyone_extra_api/vendor/adminer/favicon.ico" style="margin:-3px 2px 0 -2px;vertical-align:middle;width:16px;"> 数据库管理',$bloghost."zb_users/plugin/exyone_extra_api/vendor/adminer/main.php","_blank","topmenu_adminer"));
 }

@@ -1,43 +1,43 @@
 <?php
 /**
  * Feed 中心模块：统一 Feed XSL 美化与评论 RSS 管线。
- * 兼容 PHP 5.6，所有函数均以 extra_api_feed_center_ 开头。
+ * 兼容 PHP 5.6，所有函数均以 exyone_extra_api_feed_center_ 开头。
  */
 
 // 注册前台与后台脚本
-function extra_api_feed_center_register_assets()
+function exyone_extra_api_feed_center_register_assets()
 {
-    extra_api_assets_register(
-        'extra-api-feed-center-js',
+    exyone_extra_api_assets_register(
+        'exyone-extra-api-feed-center-js',
         'js',
-        extra_api_module_url('feed_center', 'assets/script.js'),
+        exyone_extra_api_module_url('feed_center', 'assets/script.js'),
         'footer'
     );
-    extra_api_assets_register(
-        'extra-api-feed-center-admin-js',
+    exyone_extra_api_assets_register(
+        'exyone-extra-api-feed-center-admin-js',
         'js',
-        extra_api_module_url('feed_center', 'assets/admin.js'),
+        exyone_extra_api_module_url('feed_center', 'assets/admin.js'),
         'admin_footer'
     );
 }
 
 // 模块内部状态，保证输出只发生一次
-function extra_api_feed_center_state()
+function exyone_extra_api_feed_center_state()
 {
-    if (!isset($GLOBALS['extra_api_feed_center_state'])
-        || !is_array($GLOBALS['extra_api_feed_center_state'])) {
-        $GLOBALS['extra_api_feed_center_state'] = array(
+    if (!isset($GLOBALS['exyone_extra_api_feed_center_state'])
+        || !is_array($GLOBALS['exyone_extra_api_feed_center_state'])) {
+        $GLOBALS['exyone_extra_api_feed_center_state'] = array(
             'active' => 0,
             'done' => 0,
             'comment' => 0,
             'level' => 0,
         );
     }
-    return $GLOBALS['extra_api_feed_center_state'];
+    return $GLOBALS['exyone_extra_api_feed_center_state'];
 }
 
 // 读取 GET 参数，兼容未加载 Z-Blog 函数的环境
-function extra_api_feed_center_get($key)
+function exyone_extra_api_feed_center_get($key)
 {
     if (function_exists('GetVars')) {
         return GetVars($key, 'GET');
@@ -46,10 +46,10 @@ function extra_api_feed_center_get($key)
 }
 
 // 由 var-xsl 生成内联 CSS 的 bin-xsl 文件
-function extra_api_feed_center_build_xsl()
+function exyone_extra_api_feed_center_build_xsl()
 {
-    $source = extra_api_path('modules/feed_center/assets/var-xsl/');
-    $target = extra_api_path('modules/feed_center/assets/bin-xsl/');
+    $source = exyone_extra_api_path('modules/feed_center/assets/var-xsl/');
+    $target = exyone_extra_api_path('modules/feed_center/assets/bin-xsl/');
     if (!is_dir($target)) {
         @mkdir($target, 0755, true);
     }
@@ -59,24 +59,24 @@ function extra_api_feed_center_build_xsl()
         if ($xsl === false || $css === false) {
             continue;
         }
-        $url = extra_api_url('modules/feed_center/assets/bin-xsl/' . $style . '.xsl');
+        $url = exyone_extra_api_url('modules/feed_center/assets/bin-xsl/' . $style . '.xsl');
         $output = str_replace('/* MZ_PRETTYFEED_CSS */', $css, $xsl);
-        $output = str_replace('__EXTRA_API_FEED_XSL_URL__', $url, $output);
+        $output = str_replace('__EXYONE_EXTRA_API_FEED_XSL_URL__', $url, $output);
         @file_put_contents($target . $style . '.xsl', $output);
     }
 
     // 自定义样式：完整 XSL 优先，否则把自定义 CSS 注入内置 beauty 模板。
-    $customXsl = (string)extra_api_cfg_get('feed_center.custom_xsl', '');
-    $customUrl = extra_api_url('modules/feed_center/assets/bin-xsl/custom.xsl');
+    $customXsl = (string)exyone_extra_api_cfg_get('feed_center.custom_xsl', '');
+    $customUrl = exyone_extra_api_url('modules/feed_center/assets/bin-xsl/custom.xsl');
     $customOutput = '';
     if ($customXsl !== '') {
-        $customOutput = str_replace('__EXTRA_API_FEED_XSL_URL__', $customUrl, $customXsl);
+        $customOutput = str_replace('__EXYONE_EXTRA_API_FEED_XSL_URL__', $customUrl, $customXsl);
     } else {
         $baseXsl = @file_get_contents($source . 'beauty.xsl');
         if ($baseXsl !== false) {
-            $customCss = (string)extra_api_cfg_get('feed_center.custom_css', '');
+            $customCss = (string)exyone_extra_api_cfg_get('feed_center.custom_css', '');
             $customOutput = str_replace('/* MZ_PRETTYFEED_CSS */', $customCss, $baseXsl);
-            $customOutput = str_replace('__EXTRA_API_FEED_XSL_URL__', $customUrl, $customOutput);
+            $customOutput = str_replace('__EXYONE_EXTRA_API_FEED_XSL_URL__', $customUrl, $customOutput);
         }
     }
     if ($customOutput !== '') {
@@ -87,47 +87,47 @@ function extra_api_feed_center_build_xsl()
 }
 
 // 设置保存后重建自定义样式
-function extra_api_feed_center_on_settings_saved()
+function exyone_extra_api_feed_center_on_settings_saved()
 {
-    extra_api_feed_center_build_xsl();
+    exyone_extra_api_feed_center_build_xsl();
 }
 
 // 设置页动作：重建 XSL 样式
-function extra_api_feed_center_settings_actions()
+function exyone_extra_api_feed_center_settings_actions()
 {
     return array('build_xsl' => '重建 XSL 样式');
 }
 
-function extra_api_feed_center_action_build_xsl()
+function exyone_extra_api_feed_center_action_build_xsl()
 {
-    extra_api_feed_center_build_xsl();
-    extra_api_admin_hint('XSL 样式已重建');
+    exyone_extra_api_feed_center_build_xsl();
+    exyone_extra_api_admin_hint('XSL 样式已重建');
 }
 
 // API：返回当前样式与样式地址
-function extra_api_feed_center_api_style()
+function exyone_extra_api_feed_center_api_style()
 {
-    $style = (string)extra_api_cfg_get('feed_center.feed_style', 'beauty');
+    $style = (string)exyone_extra_api_cfg_get('feed_center.feed_style', 'beauty');
     if (!in_array($style, array('beauty', 'minimal', 'custom'), true)) {
         $style = 'beauty';
     }
     return array(
         'style' => $style,
-        'url' => extra_api_url('modules/feed_center/assets/bin-xsl/' . $style . '.xsl'),
+        'url' => exyone_extra_api_url('modules/feed_center/assets/bin-xsl/' . $style . '.xsl'),
     );
 }
 
 // 普通 Feed：在 XML 声明后注入 xml-stylesheet
-function extra_api_feed_center_inject_stylesheet($content)
+function exyone_extra_api_feed_center_inject_stylesheet($content)
 {
     if (!is_string($content) || $content === '') {
         return $content;
     }
-    $style = extra_api_cfg_get('feed_center.feed_style', 'beauty');
+    $style = exyone_extra_api_cfg_get('feed_center.feed_style', 'beauty');
     if (!in_array($style, array('beauty', 'minimal', 'custom'), true)) {
         $style = 'beauty';
     }
-    $url = extra_api_url('modules/feed_center/assets/bin-xsl/' . $style . '.xsl');
+    $url = exyone_extra_api_url('modules/feed_center/assets/bin-xsl/' . $style . '.xsl');
     $instruction = '<?xml-stylesheet type="text/xsl" href="'
         . htmlspecialchars($url, ENT_QUOTES, 'UTF-8') . '"?>';
     $result = preg_replace_callback(
@@ -142,7 +142,7 @@ function extra_api_feed_center_inject_stylesheet($content)
 }
 
 // 取出本次 Feed 管线的全部缓冲内容
-function extra_api_feed_center_take_buffer($state)
+function exyone_extra_api_feed_center_take_buffer($state)
 {
     $level = isset($state['level']) ? (int)$state['level'] : 0;
     $html = '';
@@ -157,18 +157,18 @@ function extra_api_feed_center_take_buffer($state)
 }
 
 // 开始统一 Feed 管线
-function extra_api_feed_center_begin()
+function exyone_extra_api_feed_center_begin()
 {
-    if (!extra_api_cfg_module_enabled('feed_center')) {
+    if (!exyone_extra_api_cfg_module_enabled('feed_center')) {
         return;
     }
-    $state = extra_api_feed_center_state();
+    $state = exyone_extra_api_feed_center_state();
     if (!empty($state['active'])) {
         return;
     }
-    $cmt = extra_api_feed_center_get('cmt2rss');
-    $commentMode = ($cmt !== null && extra_api_cfg_get('feed_center.comment_rss_enabled', 1) == 1);
-    $GLOBALS['extra_api_feed_center_state'] = array(
+    $cmt = exyone_extra_api_feed_center_get('cmt2rss');
+    $commentMode = ($cmt !== null && exyone_extra_api_cfg_get('feed_center.comment_rss_enabled', 1) == 1);
+    $GLOBALS['exyone_extra_api_feed_center_state'] = array(
         'active' => 1,
         'done' => 0,
         'comment' => $commentMode ? 1 : 0,
@@ -178,22 +178,22 @@ function extra_api_feed_center_begin()
 }
 
 // 结束统一 Feed 管线：普通 Feed 注入样式，评论 Feed 自行输出
-function extra_api_feed_center_end(&$rss2 = null)
+function exyone_extra_api_feed_center_end(&$rss2 = null)
 {
-    $state = extra_api_feed_center_state();
+    $state = exyone_extra_api_feed_center_state();
     if (empty($state['active']) || !empty($state['done'])) {
         return;
     }
-    $GLOBALS['extra_api_feed_center_state']['active'] = 0;
-    $GLOBALS['extra_api_feed_center_state']['done'] = 1;
-    $buffer = extra_api_feed_center_take_buffer($state);
+    $GLOBALS['exyone_extra_api_feed_center_state']['active'] = 0;
+    $GLOBALS['exyone_extra_api_feed_center_state']['done'] = 1;
+    $buffer = exyone_extra_api_feed_center_take_buffer($state);
 
     if (!empty($state['comment'])) {
-        $url = extra_api_feed_center_get('cmtURL');
+        $url = exyone_extra_api_feed_center_get('cmtURL');
         if ($url !== null && $url !== '') {
-            $xml = extra_api_feed_center_claim_xml($url, $rss2);
+            $xml = exyone_extra_api_feed_center_claim_xml($url, $rss2);
         } else {
-            $xml = extra_api_feed_center_comment_xml();
+            $xml = exyone_extra_api_feed_center_comment_xml();
         }
         if (!headers_sent()) {
             header('Content-Type: text/xml; charset=utf-8');
@@ -201,11 +201,11 @@ function extra_api_feed_center_end(&$rss2 = null)
         echo $xml === '' ? $buffer : $xml;
         return;
     }
-    echo extra_api_feed_center_inject_stylesheet($buffer);
+    echo exyone_extra_api_feed_center_inject_stylesheet($buffer);
 }
 
 // 创建 Rss2 对象
-function extra_api_feed_center_new_rss($title)
+function exyone_extra_api_feed_center_new_rss($title)
 {
     global $zbp;
     if (!class_exists('Rss2')) {
@@ -218,7 +218,7 @@ function extra_api_feed_center_new_rss($title)
 }
 
 // 最近评论列表
-function extra_api_feed_center_recent_comments()
+function exyone_extra_api_feed_center_recent_comments()
 {
     global $zbp;
     if (!isset($zbp) || !is_object($zbp) || !method_exists($zbp, 'GetCommentList')) {
@@ -233,7 +233,7 @@ function extra_api_feed_center_recent_comments()
 }
 
 // 拼接评论锚点地址
-function extra_api_feed_center_url_hash($url, $cmtID)
+function exyone_extra_api_feed_center_url_hash($url, $cmtID)
 {
     $url = (string)$url;
     $glue = (strpos($url, '?') !== false) ? '&cmt=' : '?cmt=';
@@ -241,7 +241,7 @@ function extra_api_feed_center_url_hash($url, $cmtID)
 }
 
 // 生成 RSS 内容中的链接
-function extra_api_feed_center_a($href, $title, $text = '')
+function exyone_extra_api_feed_center_a($href, $title, $text = '')
 {
     if ($text === '') {
         $text = $href;
@@ -252,13 +252,13 @@ function extra_api_feed_center_a($href, $title, $text = '')
 }
 
 // 按白名单屏蔽评论中的网址
-function extra_api_feed_center_kill_url($content, $allowlist = null)
+function exyone_extra_api_feed_center_kill_url($content, $allowlist = null)
 {
     if (!is_string($content) || $content === '') {
         return $content;
     }
     if ($allowlist === null) {
-        $allowlist = extra_api_cfg_get('feed_center.allowlist', '');
+        $allowlist = exyone_extra_api_cfg_get('feed_center.allowlist', '');
     }
     $pattern = '/(?<host>(?:[a-zA-Z0-9-]+\.)*[a-zA-Z0-9-]+\.[a-zA-Z0-9-]+)/';
     if (!preg_match_all($pattern, $content, $matches)) {
@@ -277,10 +277,10 @@ function extra_api_feed_center_kill_url($content, $allowlist = null)
 }
 
 // 生成带令牌的评论 Feed 地址
-function extra_api_feed_center_feed_url()
+function exyone_extra_api_feed_center_feed_url()
 {
     global $zbp;
-    $expire = (int)extra_api_cfg_get('feed_center.token_expire', 11822400);
+    $expire = (int)exyone_extra_api_cfg_get('feed_center.token_expire', 11822400);
     $stamp = time() + $expire;
     $token = function_exists('CreateWebToken') ? CreateWebToken('cmt2rss', $stamp) : '';
     $host = isset($zbp->host) ? rtrim($zbp->host, '/') : '';
@@ -288,25 +288,25 @@ function extra_api_feed_center_feed_url()
 }
 
 // 评论 RSS：令牌校验、评论列表、待审核与管理链接
-function extra_api_feed_center_comment_xml()
+function exyone_extra_api_feed_center_comment_xml()
 {
     global $zbp;
-    $rss2 = extra_api_feed_center_new_rss('[评论输出]');
+    $rss2 = exyone_extra_api_feed_center_new_rss('[评论输出]');
     if ($rss2 === null) {
         return '';
     }
     $time = time();
-    $token = extra_api_feed_center_get('token');
+    $token = exyone_extra_api_feed_center_get('token');
     $valid = function_exists('VerifyWebToken') ? VerifyWebToken($token, 'cmt2rss') : false;
     if (!$valid) {
         $date = date('Ymd');
         $title = "Token失效，请重新获取[{$date}]";
-        $link = extra_api_settings_url('feed_center');
+        $link = exyone_extra_api_settings_url('feed_center');
         $rss2->addItem($title, $link . '&date=' . $date, "<p>{$title}</p>", $time);
         return $rss2->saveXML();
     }
 
-    $comments = extra_api_feed_center_recent_comments();
+    $comments = exyone_extra_api_feed_center_recent_comments();
     $host = isset($zbp->host) ? rtrim($zbp->host, '/') : '';
     foreach ($comments as $comment) {
         $name = isset($comment->Name) ? $comment->Name : '';
@@ -314,7 +314,7 @@ function extra_api_feed_center_comment_xml()
         $postTitle = is_object($post) && isset($post->Title) ? $post->Title : '';
         $postUrl = is_object($post) && isset($post->Url) ? $post->Url : $host;
         $title = "「{$name}」评论了《{$postTitle}》";
-        $url = extra_api_feed_center_url_hash($postUrl, $comment->ID);
+        $url = exyone_extra_api_feed_center_url_hash($postUrl, $comment->ID);
         if (!empty($comment->IsChecking)) {
             $title = "[待审核]{$name}评论了《{$postTitle}》";
             $url = $host . '/zb_system/admin/index.php?act=CommentMng&ischecking=1';
@@ -324,31 +324,31 @@ function extra_api_feed_center_comment_xml()
         $email = is_object($author) && isset($author->Email) ? $author->Email : '';
         $content = "ID：{$comment->ID}<br>\n";
         $content .= "用户：{$name}<br>\n";
-        $content .= '主页：' . extra_api_feed_center_a($homePage, $name) . "<br>\n";
+        $content .= '主页：' . exyone_extra_api_feed_center_a($homePage, $name) . "<br>\n";
         $content .= "邮箱：{$email}<br>\n";
         $content .= '时间：' . date('Y-m-d H:i:s', $comment->PostTime) . "<br>\n";
         $rawContent = isset($comment->Content) ? $comment->Content : '';
-        $safeContent = extra_api_feed_center_kill_url($rawContent);
+        $safeContent = exyone_extra_api_feed_center_kill_url($rawContent);
         $content .= "<b>{$name}</b>：{$safeContent}<br>\n";
         $content .= '<a title="查看" href="' . htmlspecialchars($url, ENT_QUOTES, 'UTF-8')
             . '">[查看]</a>';
-        $manage = extra_api_settings_url('feed_center')
+        $manage = exyone_extra_api_settings_url('feed_center')
             . '&act=update&read_getWord=' . urlencode($name);
-        $content .= extra_api_feed_center_a($manage, '管理', '[管理]');
+        $content .= exyone_extra_api_feed_center_a($manage, '管理', '[管理]');
         $search = $host . '/zb_system/admin/index.php?act=CommentMng#' . urlencode($name);
-        $content .= extra_api_feed_center_a($search, '搜索', '[搜索]');
+        $content .= exyone_extra_api_feed_center_a($search, '搜索', '[搜索]');
         $rss2->addItem($title, $url, $content, $comment->PostTime);
     }
     return $rss2->saveXML();
 }
 
 // 网址认领与解除屏蔽流程
-function extra_api_feed_center_claim_xml($url, $rss2 = null)
+function exyone_extra_api_feed_center_claim_xml($url, $rss2 = null)
 {
     global $zbp;
     if (!is_object($rss2) || !method_exists($rss2, 'addItem')
         || !method_exists($rss2, 'saveXML')) {
-        $rss2 = extra_api_feed_center_new_rss('[评论网址认领]');
+        $rss2 = exyone_extra_api_feed_center_new_rss('[评论网址认领]');
     }
     if ($rss2 === null) {
         return '';
@@ -357,7 +357,7 @@ function extra_api_feed_center_claim_xml($url, $rss2 = null)
     $date = date('Y-m-d', $time);
     $host = isset($zbp->host) ? rtrim($zbp->host, '/') : '';
     $target = $host . '/?' . ltrim($url, '?');
-    $stamp = extra_api_feed_center_get('cmt2rss');
+    $stamp = exyone_extra_api_feed_center_get('cmt2rss');
     if ($stamp !== null && (int)$stamp < $time) {
         $title = "【重要提示】认领过期[{$date}]";
         $rss2->addItem($title, $target, "网址{$url}将转为屏蔽", $time);
@@ -372,7 +372,7 @@ function extra_api_feed_center_claim_xml($url, $rss2 = null)
     foreach ($comments as $comment) {
         if (!$ready) {
             $age = $time - (int)$comment->PostTime;
-            if ($age < (int)extra_api_cfg_get('feed_center.old_comment_window', 767)) {
+            if ($age < (int)exyone_extra_api_cfg_get('feed_center.old_comment_window', 767)) {
                 $title = "【重要提示】未到生效时间[{$date}]";
                 $rss2->addItem(
                     $title,
@@ -382,7 +382,7 @@ function extra_api_feed_center_claim_xml($url, $rss2 = null)
                 );
                 break;
             }
-            if ($age > (int)extra_api_cfg_get('feed_center.max_comment_age', 5097600)) {
+            if ($age > (int)exyone_extra_api_cfg_get('feed_center.max_comment_age', 5097600)) {
                 $title = "【重要提示】太久没有新评论[{$date}]";
                 $rss2->addItem(
                     $title,
@@ -394,21 +394,21 @@ function extra_api_feed_center_claim_xml($url, $rss2 = null)
             }
             $ready = true;
         }
-        $comment->Metas->c2rTime = $time + (int)extra_api_cfg_get('feed_center.claim_delay', 86400);
+        $comment->Metas->c2rTime = $time + (int)exyone_extra_api_cfg_get('feed_center.claim_delay', 86400);
         $comment->Save();
     }
     return $rss2->saveXML();
 }
 
 // AJAX：返回评论 Feed 地址 JSON
-function extra_api_feed_center_ajax()
+function exyone_extra_api_feed_center_ajax()
 {
     global $zbp;
-    if (!extra_api_cfg_module_enabled('feed_center')
-        || extra_api_cfg_get('feed_center.comment_rss_enabled', 1) != 1) {
+    if (!exyone_extra_api_cfg_module_enabled('feed_center')
+        || exyone_extra_api_cfg_get('feed_center.comment_rss_enabled', 1) != 1) {
         return;
     }
-    $id = (int)extra_api_feed_center_get('cmtID');
+    $id = (int)exyone_extra_api_feed_center_get('cmtID');
     $data = array();
     if ($id > 0 && isset($zbp) && is_object($zbp) && method_exists($zbp, 'GetCommentByID')) {
         $comment = $zbp->GetCommentByID($id);
@@ -419,7 +419,7 @@ function extra_api_feed_center_ajax()
             }
         }
     }
-    $data['Feed'] = extra_api_feed_center_feed_url();
+    $data['Feed'] = exyone_extra_api_feed_center_feed_url();
     $whitelist = array(
         'ID' => null,
         'Content' => null,
@@ -433,7 +433,7 @@ function extra_api_feed_center_ajax()
     );
     $result = array_intersect_key($data, $whitelist);
     if (isset($result['Content'])) {
-        $result['Content'] = extra_api_feed_center_kill_url($result['Content']);
+        $result['Content'] = exyone_extra_api_feed_center_kill_url($result['Content']);
     }
     if (function_exists('JsonReturn')) {
         JsonReturn($result);
@@ -444,16 +444,16 @@ function extra_api_feed_center_ajax()
 }
 
 // API：最近评论数与简化列表
-function extra_api_feed_center_api_comments()
+function exyone_extra_api_feed_center_api_comments()
 {
-    $limit = (int)extra_api_api_param('limit', 10);
+    $limit = (int)exyone_extra_api_api_param('limit', 10);
     if ($limit <= 0) {
         $limit = 10;
     }
     if ($limit > 100) {
         $limit = 100;
     }
-    $comments = extra_api_feed_center_recent_comments();
+    $comments = exyone_extra_api_feed_center_recent_comments();
     $list = array();
     foreach ($comments as $comment) {
         if (count($list) >= $limit) {

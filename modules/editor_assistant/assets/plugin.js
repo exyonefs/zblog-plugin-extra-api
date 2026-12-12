@@ -150,7 +150,7 @@
 
   $(function () {
     if (autoAlias) {
-      var aliasLink = $('<a href="javascript:;" class="extra-api-auto-alias"> 「生成别名」</a>');
+      var aliasLink = $('<a href="javascript:;" class="exyone-extra-api-auto-alias"> 「生成别名」</a>');
       $('#edtAlias').after(aliasLink);
       aliasLink.on('click', function (event) {
         event.preventDefault();
@@ -159,7 +159,7 @@
     }
 
     if ($('.edt-more').length === 0) {
-      var moreLink = $('<a href="javascript:;" data-plugin="extra-api-editor-assistant" ' +
+      var moreLink = $('<a href="javascript:;" data-plugin="exyone-extra-api-editor-assistant" ' +
         'title="插入摘要分隔符" class="edt-more">「摘要分隔」</a>');
       $('#msg').after(moreLink);
       moreLink.on('click', function (event) {

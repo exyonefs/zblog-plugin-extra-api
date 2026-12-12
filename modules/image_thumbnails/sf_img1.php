@@ -1,30 +1,30 @@
 <?php
 /**
- * 缩略图核心类：由旧 sf_img1.php 移植，配置统一走 extra_api_cfg_get('image_thumbnails.*')。
+ * 缩略图核心类：由旧 sf_img1.php 移植，配置统一走 exyone_extra_api_cfg_get('image_thumbnails.*')。
  */
 
-function extra_api_image_thumbnails_module_path()
+function exyone_extra_api_image_thumbnails_module_path()
 {
     global $blogpath;
     if (isset($blogpath) && $blogpath !== '') {
-        return rtrim($blogpath, '/\\') . '/zb_users/plugin/extra_api/modules/image_thumbnails/';
+        return rtrim($blogpath, '/\\') . '/zb_users/plugin/exyone_extra_api/modules/image_thumbnails/';
     }
     return dirname(__FILE__) . '/';
 }
 
-function extra_api_image_thumbnails_cache_dir()
+function exyone_extra_api_image_thumbnails_cache_dir()
 {
-    return extra_api_image_thumbnails_module_path() . 'cache/';
+    return exyone_extra_api_image_thumbnails_module_path() . 'cache/';
 }
 
-function extra_api_image_thumbnails_ensure_dir($dir)
+function exyone_extra_api_image_thumbnails_ensure_dir($dir)
 {
     if (is_dir($dir)) {
         return true;
     }
     $parent = dirname($dir);
     if ($parent !== $dir && !is_dir($parent)) {
-        extra_api_image_thumbnails_ensure_dir($parent);
+        exyone_extra_api_image_thumbnails_ensure_dir($parent);
     }
     return @mkdir($dir, 0777, true) || is_dir($dir);
 }
@@ -52,9 +52,9 @@ class ExtraApi_ImageThumbnails{
 		}
 		$str=$this->src.'-'.$this->width.'-'.$this->height.'-'.$this->cuttype;
 		$this->md5=md5($str);
-		$cacheDir = extra_api_image_thumbnails_cache_dir();
+		$cacheDir = exyone_extra_api_image_thumbnails_cache_dir();
 		$this->cachefile=$cacheDir.substr($this->md5,0,2).'/'.substr($this->md5,2,2).'/'.substr($this->md5,4,2).'/'.$this->md5.'.dat';
-		extra_api_image_thumbnails_ensure_dir(dirname($this->cachefile));
+		exyone_extra_api_image_thumbnails_ensure_dir(dirname($this->cachefile));
 	}
 
 	public static function showpic($imgsrc){
@@ -74,7 +74,7 @@ class ExtraApi_ImageThumbnails{
 		if(ExtraApi_ImageThumbnails::startWith($url,$zbp->host)){
 			return true;
 		}
-		$otherurl=extra_api_cfg_get('image_thumbnails.otherurl', '');
+		$otherurl=exyone_extra_api_cfg_get('image_thumbnails.otherurl', '');
 		if(empty($otherurl)==true){
 			return false;
 		}
@@ -94,11 +94,11 @@ class ExtraApi_ImageThumbnails{
 		global $zbp;
 		global $blogpath;
 		
-		$checkhost=extra_api_cfg_get('image_thumbnails.checkhost', 0);
-		$aucode=extra_api_cfg_get('image_thumbnails.aucode', '');
+		$checkhost=exyone_extra_api_cfg_get('image_thumbnails.checkhost', 0);
+		$aucode=exyone_extra_api_cfg_get('image_thumbnails.aucode', '');
 		if(isset($checkhost) && $checkhost==1){
 			if($this->checkHost()==false){
-				ExtraApi_ImageThumbnails::showpic(extra_api_image_thumbnails_module_path().'daolian.jpg');
+				ExtraApi_ImageThumbnails::showpic(exyone_extra_api_image_thumbnails_module_path().'daolian.jpg');
 				die();
 			}
 		}
@@ -320,13 +320,13 @@ class ExtraApi_ImageThumbnails{
 
 	public static function getPicUrlBy($url,$width,$height,$cuttype=0){
 		global $zbp;
-		$flag=extra_api_cfg_get('image_thumbnails.on', 1);
-		$changeurl=extra_api_cfg_get('image_thumbnails.changeurl', 0);
+		$flag=exyone_extra_api_cfg_get('image_thumbnails.on', 1);
+		$changeurl=exyone_extra_api_cfg_get('image_thumbnails.changeurl', 0);
 		if(isset($flag) && $flag==1){
 			if(isset($changeurl) && $changeurl==1){
 				return $zbp->host.'image_thumbnails/'.urlencode(base64_encode($url)).'-'.$width.'-'.$height.'-'.$cuttype.'-a.jpg';
 			}else{
-				return $zbp->host.'zb_users/plugin/extra_api/modules/image_thumbnails/pic.php?src='.urlencode(base64_encode($url)).'&width='.$width.'&height='.$height.'&cuttype='.$cuttype;
+				return $zbp->host.'zb_users/plugin/exyone_extra_api/modules/image_thumbnails/pic.php?src='.urlencode(base64_encode($url)).'&width='.$width.'&height='.$height.'&cuttype='.$cuttype;
 			}
 			
 		}else{

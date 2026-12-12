@@ -10,7 +10,7 @@ require_once '../../../zb_system/function/c_system_admin.php';
 
 $action = 'root';
 $zbp->Load();
-extra_api_admin_check();
+exyone_extra_api_admin_check();
 
 $tool = isset($_GET['tool']) ? (string)$_GET['tool'] : '';
 
@@ -29,7 +29,7 @@ if ($tool === 'files') {
     exit;
 }
 
-extra_api_admin_header('拓展工具箱 · 运维工具');
+exyone_extra_api_admin_header('拓展工具箱 · 运维工具');
 
 $tools = array(
     'database' => array(
@@ -48,25 +48,25 @@ $tools = array(
   <div class="divHeader">运维工具</div>
   <div class="SubMenu"></div>
   <div id="divMain2">
-    <table class="extra-api-table">
+    <table class="exyone-extra-api-table">
       <thead>
         <tr>
           <th>工具</th>
-          <th class="extra-api-col-action">操作</th>
+          <th class="exyone-extra-api-col-action">操作</th>
         </tr>
       </thead>
       <tbody>
         <?php foreach ($tools as $key => $item) { ?>
           <tr>
             <td>
-              <div class="extra-api-table-title"><img class="extra-api-table-icon" src="<?php echo htmlspecialchars(extra_api_url($item['icon']), ENT_QUOTES, 'UTF-8'); ?>" alt=""><?php echo htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8'); ?><span class="extra-api-id"><?php echo htmlspecialchars($key, ENT_QUOTES, 'UTF-8'); ?></span></div>
-              <div class="extra-api-table-desc"><?php echo htmlspecialchars($item['desc'], ENT_QUOTES, 'UTF-8'); ?></div>
+              <div class="exyone-extra-api-table-title"><img class="exyone-extra-api-table-icon" src="<?php echo htmlspecialchars(exyone_extra_api_url($item['icon']), ENT_QUOTES, 'UTF-8'); ?>" alt=""><?php echo htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8'); ?><span class="exyone-extra-api-id"><?php echo htmlspecialchars($key, ENT_QUOTES, 'UTF-8'); ?></span></div>
+              <div class="exyone-extra-api-table-desc"><?php echo htmlspecialchars($item['desc'], ENT_QUOTES, 'UTF-8'); ?></div>
             </td>
-            <td class="extra-api-col-action">
-              <?php if (extra_api_cfg_module_enabled($key === 'database' ? 'database_console' : 'file_explorer')) { ?>
-                <a class="extra-api-btn" href="<?php echo htmlspecialchars(extra_api_tools_url($key), ENT_QUOTES, 'UTF-8'); ?>">打开工具</a>
+            <td class="exyone-extra-api-col-action">
+              <?php if (exyone_extra_api_cfg_module_enabled($key === 'database' ? 'database_console' : 'file_explorer')) { ?>
+                <a class="exyone-extra-api-btn" href="<?php echo htmlspecialchars(exyone_extra_api_tools_url($key), ENT_QUOTES, 'UTF-8'); ?>">打开工具</a>
               <?php } else { ?>
-                <span class="extra-api-muted">模块已关闭</span>
+                <span class="exyone-extra-api-muted">模块已关闭</span>
               <?php } ?>
             </td>
           </tr>
@@ -76,4 +76,4 @@ $tools = array(
   </div>
 </div>
 <?php
-extra_api_admin_footer();
+exyone_extra_api_admin_footer();

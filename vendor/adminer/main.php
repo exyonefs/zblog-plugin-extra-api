@@ -3,10 +3,10 @@ require_once '../../../../../zb_system/function/c_system_base.php';
 $zbp->Load();
 $action='root';
 if (!$zbp->CheckRights($action)) {$zbp->ShowError(6);die();}
-if (!$zbp->CheckPlugin('extra_api')) {$zbp->ShowError(48);die();}
+if (!$zbp->CheckPlugin('exyone_extra_api')) {$zbp->ShowError(48);die();}
 $useVersion = version_compare(PHP_VERSION, '8', '<') ? '4.17.1' : '5.5.1';
 $engineFile = 'adminer-' . $useVersion . '-mysql.php';
-$engineUrl = function_exists('extra_api_vendor_url') ? extra_api_vendor_url('adminer', $engineFile) : 'vendor/adminer/' . $engineFile;
+$engineUrl = function_exists('exyone_extra_api_vendor_url') ? exyone_extra_api_vendor_url('adminer', $engineFile) : 'vendor/adminer/' . $engineFile;
 setcookie('adminer_version', '0'); //阻止检查版本
 ?>
 <!doctype html>

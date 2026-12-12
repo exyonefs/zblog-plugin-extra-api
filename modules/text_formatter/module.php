@@ -1,20 +1,20 @@
 <?php
 /**
  * 文本排版模块：Pangu 中英文混排与服务端代码高亮。
- * 由旧 extra_api/functions.php 移植，所有配置统一走 extra_api_cfg_get('text_formatter.*')。
+ * 由旧 exyone_extra_api/functions.php 移植，所有配置统一走 exyone_extra_api_cfg_get('text_formatter.*')。
  * 兼容 PHP 5.6，不使用空合并运算符与 PHP7 类型声明。
  */
 
-function extra_api_text_formatter_register_assets()
+function exyone_extra_api_text_formatter_register_assets()
 {
-    extra_api_assets_register('extra-api-text-formatter-css', 'css', extra_api_url('assets/extra-api.css'), 'header');
+    exyone_extra_api_assets_register('exyone-extra-api-text-formatter-css', 'css', exyone_extra_api_url('assets/exyone-extra-api.css'), 'header');
 }
 
 /* -------------------------------------------------------------------------
  * Pangu 混排
  * ------------------------------------------------------------------------- */
 
-function extra_api_text_formatter_pangu_text($text)
+function exyone_extra_api_text_formatter_pangu_text($text)
 {
     if ($text === null || $text === '') {
         return '';
@@ -35,17 +35,17 @@ function extra_api_text_formatter_pangu_text($text)
     return $text === null ? '' : $text;
 }
 
-function extra_api_text_formatter_pangu_selector_callback($matches)
+function exyone_extra_api_text_formatter_pangu_selector_callback($matches)
 {
     return '<' . $matches[1] . (isset($matches[2]) ? $matches[2] : '') . '>'
-        . extra_api_text_formatter_pangu_text($matches[3]) . '</' . $matches[1] . '>';
+        . exyone_extra_api_text_formatter_pangu_text($matches[3]) . '</' . $matches[1] . '>';
 }
 
 /**
  * 对 HTML 执行 Pangu 混排。
  * 可选 $selector 为逗号分隔的标签名；未指定时跳过 code/pre/script/style/textarea 内容。
  */
-function extra_api_text_formatter_pangu_html($html, $selector = null)
+function exyone_extra_api_text_formatter_pangu_html($html, $selector = null)
 {
     if ($html === null || $html === '') {
         return '';
@@ -60,7 +60,7 @@ function extra_api_text_formatter_pangu_html($html, $selector = null)
         }
         if (!empty($tags)) {
             $pattern = '#<(' . implode('|', $tags) . ')(\s[^>]*)?>(.*?)</\1>#is';
-            $result = preg_replace_callback($pattern, 'extra_api_text_formatter_pangu_selector_callback', $html);
+            $result = preg_replace_callback($pattern, 'exyone_extra_api_text_formatter_pangu_selector_callback', $html);
             return $result === null ? $html : $result;
         }
     }
@@ -79,7 +79,7 @@ function extra_api_text_formatter_pangu_html($html, $selector = null)
             }
             $out .= $part;
         } else {
-            $out .= ($skip > 0 ? $part : extra_api_text_formatter_pangu_text($part));
+            $out .= ($skip > 0 ? $part : exyone_extra_api_text_formatter_pangu_text($part));
         }
     }
     return $out;
@@ -89,7 +89,7 @@ function extra_api_text_formatter_pangu_html($html, $selector = null)
  * 代码高亮
  * ------------------------------------------------------------------------- */
 
-function extra_api_text_formatter_keywords($lang)
+function exyone_extra_api_text_formatter_keywords($lang)
 {
     $common = array('true', 'false', 'null', 'undefined', 'return', 'if', 'else', 'for', 'while', 'switch', 'case', 'break', 'continue', 'function', 'class', 'new', 'this', 'var', 'let', 'const');
     $sets = array(
@@ -113,24 +113,24 @@ function extra_api_text_formatter_keywords($lang)
     return $words;
 }
 
-function extra_api_text_formatter_highlight_token_callback($matches)
+function exyone_extra_api_text_formatter_highlight_token_callback($matches)
 {
     if (!empty($matches[1])) {
-        return '<span class="extra-api-code-comment">' . $matches[1] . '</span>';
+        return '<span class="exyone-extra-api-code-comment">' . $matches[1] . '</span>';
     }
     if (!empty($matches[2])) {
-        return '<span class="extra-api-code-string">' . $matches[2] . '</span>';
+        return '<span class="exyone-extra-api-code-string">' . $matches[2] . '</span>';
     }
     if (!empty($matches[3])) {
-        return '<span class="extra-api-code-number">' . $matches[3] . '</span>';
+        return '<span class="exyone-extra-api-code-number">' . $matches[3] . '</span>';
     }
     if (!empty($matches[4])) {
-        return '<span class="extra-api-code-keyword">' . $matches[4] . '</span>';
+        return '<span class="exyone-extra-api-code-keyword">' . $matches[4] . '</span>';
     }
     return $matches[0];
 }
 
-function extra_api_text_formatter_highlight_code_callback($matches)
+function exyone_extra_api_text_formatter_highlight_code_callback($matches)
 {
     $attrs = isset($matches[1]) ? $matches[1] : '';
     $code = isset($matches[2]) ? $matches[2] : '';
@@ -140,9 +140,9 @@ function extra_api_text_formatter_highlight_code_callback($matches)
     }
     $hashComments = in_array($lang, array('py', 'python', 'bash', 'sh', 'ruby', 'rb', 'yaml', 'yml', 'toml'), true);
     $commentPart = '(?:\/\*.*?\*\/|\/\/[^\r\n]*|--[^\r\n]*' . ($hashComments ? '|\#[^\r\n]*' : '') . ')';
-    $keywordPart = implode('|', extra_api_text_formatter_keywords($lang));
+    $keywordPart = implode('|', exyone_extra_api_text_formatter_keywords($lang));
     $pattern = '#(' . $commentPart . ')|("(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\])*\')|(\b\d+(?:\.\d+)?\b)|(\b(?:' . $keywordPart . ')\b)#is';
-    $highlighted = preg_replace_callback($pattern, 'extra_api_text_formatter_highlight_token_callback', $code);
+    $highlighted = preg_replace_callback($pattern, 'exyone_extra_api_text_formatter_highlight_token_callback', $code);
     if ($highlighted === null) {
         $highlighted = $code;
     }
@@ -152,12 +152,12 @@ function extra_api_text_formatter_highlight_code_callback($matches)
 /**
  * 对 HTML 中的 <code> 块执行高亮。此函数只做转换，是否自动启用由配置在 apply_post 中判断。
  */
-function extra_api_text_formatter_highlight_html($html)
+function exyone_extra_api_text_formatter_highlight_html($html)
 {
     if ($html === null || $html === '') {
         return '';
     }
-    $result = preg_replace_callback('#<code([^>]*)>(.*?)</code>#is', 'extra_api_text_formatter_highlight_code_callback', $html);
+    $result = preg_replace_callback('#<code([^>]*)>(.*?)</code>#is', 'exyone_extra_api_text_formatter_highlight_code_callback', $html);
     return $result === null ? $html : $result;
 }
 
@@ -165,7 +165,7 @@ function extra_api_text_formatter_highlight_html($html)
  * 模板与 API
  * ------------------------------------------------------------------------- */
 
-function extra_api_text_formatter_apply_post(&$template)
+function exyone_extra_api_text_formatter_apply_post(&$template)
 {
     if (!is_object($template) || !method_exists($template, 'GetTags') || !method_exists($template, 'SetTags')) {
         return;
@@ -175,35 +175,35 @@ function extra_api_text_formatter_apply_post(&$template)
         return;
     }
 
-    if (extra_api_cfg_get('text_formatter.pangu_enabled', 0) == 1) {
-        $selector = extra_api_cfg_get('text_formatter.pangu_selector', '');
-        $article->Content = extra_api_text_formatter_pangu_html(
+    if (exyone_extra_api_cfg_get('text_formatter.pangu_enabled', 0) == 1) {
+        $selector = exyone_extra_api_cfg_get('text_formatter.pangu_selector', '');
+        $article->Content = exyone_extra_api_text_formatter_pangu_html(
             $article->Content,
             is_string($selector) && $selector !== '' ? $selector : null
         );
     }
-    if (extra_api_cfg_get('text_formatter.highlight_enabled', 0) == 1) {
-        $article->Content = extra_api_text_formatter_highlight_html($article->Content);
+    if (exyone_extra_api_cfg_get('text_formatter.highlight_enabled', 0) == 1) {
+        $article->Content = exyone_extra_api_text_formatter_highlight_html($article->Content);
     }
     $template->SetTags('article', $article);
 }
 
-function extra_api_text_formatter_api_pangu()
+function exyone_extra_api_text_formatter_api_pangu()
 {
-    $html = extra_api_api_param('html', null);
+    $html = exyone_extra_api_api_param('html', null);
     if ($html !== null) {
-        $selector = extra_api_api_param('selector', null);
-        return array('result' => extra_api_text_formatter_pangu_html(
+        $selector = exyone_extra_api_api_param('selector', null);
+        return array('result' => exyone_extra_api_text_formatter_pangu_html(
             $html,
             is_string($selector) && $selector !== '' ? $selector : null
         ));
     }
-    $text = extra_api_api_param('text', '');
-    return array('result' => extra_api_text_formatter_pangu_text($text));
+    $text = exyone_extra_api_api_param('text', '');
+    return array('result' => exyone_extra_api_text_formatter_pangu_text($text));
 }
 
-function extra_api_text_formatter_api_highlight()
+function exyone_extra_api_text_formatter_api_highlight()
 {
-    $html = extra_api_api_param('html', '');
-    return array('result' => extra_api_text_formatter_highlight_html($html));
+    $html = exyone_extra_api_api_param('html', '');
+    return array('result' => exyone_extra_api_text_formatter_highlight_html($html));
 }

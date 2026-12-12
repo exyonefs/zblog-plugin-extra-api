@@ -1,31 +1,31 @@
 <?php
 /**
  * 输出优化模块：全站唯一的 HTML 压缩输出缓冲管线。
- * 合并旧 HTML_Compression 与 extra_api 的压缩逻辑，配置统一走 extra_api_cfg_get()。
+ * 合并旧 HTML_Compression 与 exyone_extra_api 的压缩逻辑，配置统一走 exyone_extra_api_cfg_get()。
  */
 
-function extra_api_output_optimizer_register_assets()
+function exyone_extra_api_output_optimizer_register_assets()
 {
     // 本模块只处理服务端输出，无需注册前端资源。
 }
 
 // 是否启用压缩管线
-function extra_api_output_optimizer_enabled()
+function exyone_extra_api_output_optimizer_enabled()
 {
-    return extra_api_cfg_module_enabled('output_optimizer')
-        && extra_api_cfg_get('output_optimizer.minify_enabled', 1) == 1;
+    return exyone_extra_api_cfg_module_enabled('output_optimizer')
+        && exyone_extra_api_cfg_get('output_optimizer.minify_enabled', 1) == 1;
 }
 
 // Feed 页与排除路径不参与压缩
-function extra_api_output_optimizer_should_skip()
+function exyone_extra_api_output_optimizer_should_skip()
 {
     $self = isset($_SERVER['PHP_SELF']) ? $_SERVER['PHP_SELF'] : '';
     $uri = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '';
-    if (extra_api_cfg_get('output_optimizer.skip_feed', 1) == 1
+    if (exyone_extra_api_cfg_get('output_optimizer.skip_feed', 1) == 1
         && (strpos($self, 'feed.php') !== false || strpos($uri, 'feed.php') !== false)) {
         return true;
     }
-    $paths = extra_api_cfg_get('output_optimizer.exclude_paths', '');
+    $paths = exyone_extra_api_cfg_get('output_optimizer.exclude_paths', '');
     if (!is_string($paths) || $paths === '') {
         return false;
     }
@@ -39,9 +39,9 @@ function extra_api_output_optimizer_should_skip()
 }
 
 // 关键词替换：每行 old===new
-function extra_api_output_optimizer_keywords($html)
+function exyone_extra_api_output_optimizer_keywords($html)
 {
-    $raw = extra_api_cfg_get('output_optimizer.keyword_replace', '');
+    $raw = exyone_extra_api_cfg_get('output_optimizer.keyword_replace', '');
     if (!is_string($raw) || $raw === '') {
         return $html;
     }
@@ -60,7 +60,7 @@ function extra_api_output_optimizer_keywords($html)
 }
 
 // 内联 CSS 压缩
-function extra_api_output_optimizer_minify_css($css)
+function exyone_extra_api_output_optimizer_minify_css($css)
 {
     $css = preg_replace('#/\*.*?\*/#s', '', $css);
     $css = preg_replace('#\s*([{}:;,>])\s*#', '$1', $css);
@@ -70,7 +70,7 @@ function extra_api_output_optimizer_minify_css($css)
 }
 
 // 内联 JS 压缩
-function extra_api_output_optimizer_minify_js($js)
+function exyone_extra_api_output_optimizer_minify_js($js)
 {
     $js = preg_replace('#/\*.*?\*/#s', '', $js);
     $js = preg_replace('#(?m)^\s*//[^\r\n]*$#', '', $js);
@@ -79,7 +79,7 @@ function extra_api_output_optimizer_minify_js($js)
 }
 
 // 普通 HTML 文本压缩
-function extra_api_output_optimizer_minify_text($text)
+function exyone_extra_api_output_optimizer_minify_text($text)
 {
     $text = preg_replace('/[\n\r\t]+/', ' ', $text);
     $text = preg_replace('/[ \f\v]{2,}/', ' ', $text);
@@ -90,7 +90,7 @@ function extra_api_output_optimizer_minify_text($text)
 }
 
 // 主体压缩：先按免压缩块切分，再分别处理
-function extra_api_output_optimizer_minify_html($html)
+function exyone_extra_api_output_optimizer_minify_html($html)
 {
     if (!is_string($html) || $html === '') {
         return $html;
@@ -123,47 +123,47 @@ function extra_api_output_optimizer_minify_html($html)
                 $out .= $chunk;
                 continue;
             }
-            if (extra_api_cfg_get('output_optimizer.minify_js', 1) == 1) {
-                $chunk = extra_api_output_optimizer_minify_js($chunk);
+            if (exyone_extra_api_cfg_get('output_optimizer.minify_js', 1) == 1) {
+                $chunk = exyone_extra_api_output_optimizer_minify_js($chunk);
             }
-            $out .= extra_api_output_optimizer_keywords($chunk);
+            $out .= exyone_extra_api_output_optimizer_keywords($chunk);
             continue;
         }
         if (substr($lower, 0, 6) === '<style') {
-            if (extra_api_cfg_get('output_optimizer.minify_css', 1) == 1) {
-                $chunk = extra_api_output_optimizer_minify_css($chunk);
+            if (exyone_extra_api_cfg_get('output_optimizer.minify_css', 1) == 1) {
+                $chunk = exyone_extra_api_output_optimizer_minify_css($chunk);
             }
-            $out .= extra_api_output_optimizer_keywords($chunk);
+            $out .= exyone_extra_api_output_optimizer_keywords($chunk);
             continue;
         }
-        $out .= extra_api_output_optimizer_keywords(extra_api_output_optimizer_minify_text($chunk));
+        $out .= exyone_extra_api_output_optimizer_keywords(exyone_extra_api_output_optimizer_minify_text($chunk));
     }
     return $out;
 }
 
 // 开始全站输出缓冲
-function extra_api_output_optimizer_begin()
+function exyone_extra_api_output_optimizer_begin()
 {
-    if (!extra_api_output_optimizer_enabled() || extra_api_output_optimizer_should_skip()) {
+    if (!exyone_extra_api_output_optimizer_enabled() || exyone_extra_api_output_optimizer_should_skip()) {
         return;
     }
-    if (!empty($GLOBALS['extra_api_output_optimizer_active'])) {
+    if (!empty($GLOBALS['exyone_extra_api_output_optimizer_active'])) {
         return;
     }
-    $GLOBALS['extra_api_output_optimizer_active'] = 1;
-    $GLOBALS['extra_api_output_optimizer_level'] = ob_get_level();
+    $GLOBALS['exyone_extra_api_output_optimizer_active'] = 1;
+    $GLOBALS['exyone_extra_api_output_optimizer_level'] = ob_get_level();
     ob_start();
 }
 
 // 结束输出缓冲并压缩输出
-function extra_api_output_optimizer_end()
+function exyone_extra_api_output_optimizer_end()
 {
-    if (empty($GLOBALS['extra_api_output_optimizer_active'])) {
+    if (empty($GLOBALS['exyone_extra_api_output_optimizer_active'])) {
         return;
     }
-    $GLOBALS['extra_api_output_optimizer_active'] = 0;
-    $level = isset($GLOBALS['extra_api_output_optimizer_level'])
-        ? (int)$GLOBALS['extra_api_output_optimizer_level'] : 0;
+    $GLOBALS['exyone_extra_api_output_optimizer_active'] = 0;
+    $level = isset($GLOBALS['exyone_extra_api_output_optimizer_level'])
+        ? (int)$GLOBALS['exyone_extra_api_output_optimizer_level'] : 0;
     $html = '';
     while (ob_get_level() > $level) {
         $chunk = ob_get_clean();
@@ -175,15 +175,15 @@ function extra_api_output_optimizer_end()
     if ($html === '') {
         return;
     }
-    echo extra_api_output_optimizer_minify_html($html);
+    echo exyone_extra_api_output_optimizer_minify_html($html);
 }
 
 // API：压缩指定 HTML
-function extra_api_output_optimizer_api_minify()
+function exyone_extra_api_output_optimizer_api_minify()
 {
-    $html = extra_api_api_param('html', '');
+    $html = exyone_extra_api_api_param('html', '');
     if (!is_string($html)) {
         return '';
     }
-    return extra_api_output_optimizer_minify_html($html);
+    return exyone_extra_api_output_optimizer_minify_html($html);
 }

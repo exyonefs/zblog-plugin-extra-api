@@ -6,7 +6,7 @@ Z-BlogPHP 超级工具箱，单一内核 + 13 个能力域模块：数据库控�
 
 | 项目 | 内容 |
 | --- | --- |
-| 插件 ID | `extra_api` |
+| 插件 ID | `exyone_extra_api` |
 | 名称 | Extra API |
 | 版本 | 1.0.0 |
 | 作者 | exyone |

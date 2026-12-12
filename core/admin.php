@@ -3,20 +3,20 @@
  * Extra API 统一后台壳
  */
 
-function extra_api_admin_check()
+function exyone_extra_api_admin_check()
 {
     global $zbp;
     if (!$zbp->CheckRights('root')) {
         $zbp->ShowError(6);
         die();
     }
-    if (!$zbp->CheckPlugin('extra_api')) {
+    if (!$zbp->CheckPlugin('exyone_extra_api')) {
         $zbp->ShowError(48);
         die();
     }
 }
 
-function extra_api_admin_path()
+function exyone_extra_api_admin_path()
 {
     global $zbp, $blogpath;
     if (isset($blogpath) && $blogpath !== '') {
@@ -36,7 +36,7 @@ function extra_api_admin_path()
  * 注意：global 声明必须在真正 require 模板的函数里再写一次，
  * 否则 admin_header.php 仍然处于没有这些局部变量的作用域中。
  */
-function extra_api_admin_prepare_scope($title)
+function exyone_extra_api_admin_prepare_scope($title)
 {
     global $zbp, $bloghost, $blogname, $blogsubname, $blogtitle, $blogversion;
     global $lang, $option, $action;
@@ -81,21 +81,21 @@ function extra_api_admin_prepare_scope($title)
     $GLOBALS['blogtitle'] = $title;
 }
 
-function extra_api_admin_header($title)
+function exyone_extra_api_admin_header($title)
 {
     global $zbp, $blogpath, $bloghost, $blogname, $blogsubname, $blogtitle;
     global $blogtheme, $blogstyle, $blogversion, $lang, $option, $action, $cookiespath;
 
-    extra_api_admin_check();
-    extra_api_admin_prepare_scope($title);
-    extra_api_assets_register(
-        'extra-api-admin-css',
+    exyone_extra_api_admin_check();
+    exyone_extra_api_admin_prepare_scope($title);
+    exyone_extra_api_assets_register(
+        'exyone-extra-api-admin-css',
         'css',
-        extra_api_url('assets/dashboard.css'),
+        exyone_extra_api_url('assets/dashboard.css'),
         'admin_header'
     );
 
-    $adminPath = extra_api_admin_path();
+    $adminPath = exyone_extra_api_admin_path();
     require $adminPath . 'admin_header.php';
     require $adminPath . 'admin_top.php';
 
@@ -106,14 +106,14 @@ function extra_api_admin_header($title)
         . 'var hs=document.querySelectorAll(".hint"),h=null;'
         . 'for(var i=0;i<hs.length;i++){if(hs[i].offsetParent!==null){h=hs[i];break;}}'
         . 'if(!h){h=document.getElementById("divHint");}'
-        . 'if(!h||h.getAttribute("data-extra-api-hint")){return;}'
-        . 'h.setAttribute("data-extra-api-hint","1");'
-        . 'h.className=h.className?h.className+" extra-api-hint-modal":"extra-api-hint-modal";'
+        . 'if(!h||h.getAttribute("data-exyone-extra-api-hint")){return;}'
+        . 'h.setAttribute("data-exyone-extra-api-hint","1");'
+        . 'h.className=h.className?h.className+" exyone-extra-api-hint-modal":"exyone-extra-api-hint-modal";'
         . 'var host=h.parentNode;'
         . 'if(host&&host.id==="divHint"&&host!==h){'
-        . 'host.className=host.className?host.className+" extra-api-hint-host":"extra-api-hint-host";}'
+        . 'host.className=host.className?host.className+" exyone-extra-api-hint-host":"exyone-extra-api-hint-host";}'
         . 'var b=document.createElement("button");'
-        . 'b.type="button";b.className="extra-api-hint-close";b.innerHTML="&times;";'
+        . 'b.type="button";b.className="exyone-extra-api-hint-close";b.innerHTML="&times;";'
         . 'b.title="关闭提示";b.setAttribute("aria-label","关闭提示");'
         . 'b.onclick=function(){h.style.display="none";};'
         . 'h.appendChild(b);}'
@@ -122,31 +122,31 @@ function extra_api_admin_header($title)
         . "\r\n" . '</script>' . "\r\n";
 }
 
-function extra_api_admin_footer()
+function exyone_extra_api_admin_footer()
 {
     global $zbp, $blogpath, $bloghost, $blogname, $blogsubname, $blogtitle;
     global $blogtheme, $blogstyle, $blogversion, $lang, $option, $action, $cookiespath;
 
-    $adminPath = extra_api_admin_path();
+    $adminPath = exyone_extra_api_admin_path();
     require $adminPath . 'admin_footer.php';
     RunTime();
 }
 
-function extra_api_admin_tabs($active)
+function exyone_extra_api_admin_tabs($active)
 {
-    $sections = extra_api_cfg_sections();
-    echo '<div class="extra-api-tabs">';
+    $sections = exyone_extra_api_cfg_sections();
+    echo '<div class="exyone-extra-api-tabs">';
     foreach ($sections as $key => $section) {
         if ($key === 'system') {
             continue;
         }
-        $class = $key === $active ? ' extra-api-tab-active' : '';
-        echo '<a class="extra-api-tab' . $class . '" href="' . extra_api_settings_url($key) . '">' . htmlspecialchars($section['label'], ENT_QUOTES, 'UTF-8') . '</a>';
+        $class = $key === $active ? ' exyone-extra-api-tab-active' : '';
+        echo '<a class="exyone-extra-api-tab' . $class . '" href="' . exyone_extra_api_settings_url($key) . '">' . htmlspecialchars($section['label'], ENT_QUOTES, 'UTF-8') . '</a>';
     }
     echo '</div>';
 }
 
-function extra_api_admin_hint($message, $type = 'good')
+function exyone_extra_api_admin_hint($message, $type = 'good')
 {
     global $zbp;
     if (method_exists($zbp, 'SetHint')) {

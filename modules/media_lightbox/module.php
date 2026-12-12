@@ -1,41 +1,41 @@
 <?php
 /**
  * 媒体灯箱模块：移植旧 fancybox 的注入与正文图片包裹逻辑。
- * 配置统一走 extra_api_cfg_get('media_lightbox.*')，兼容 PHP 5.6。
+ * 配置统一走 exyone_extra_api_cfg_get('media_lightbox.*')，兼容 PHP 5.6。
  */
 
-function extra_api_media_lightbox_gallery()
+function exyone_extra_api_media_lightbox_gallery()
 {
-    $gallery = trim((string)extra_api_cfg_get('media_lightbox.gallery', 'images'));
+    $gallery = trim((string)exyone_extra_api_cfg_get('media_lightbox.gallery', 'images'));
     if ($gallery === '') {
         return 'images';
     }
     return preg_replace('/[^A-Za-z0-9_\-]/', '-', $gallery);
 }
 
-function extra_api_media_lightbox_selector()
+function exyone_extra_api_media_lightbox_selector()
 {
-    $selector = trim((string)extra_api_cfg_get('media_lightbox.selector', 'img'));
+    $selector = trim((string)exyone_extra_api_cfg_get('media_lightbox.selector', 'img'));
     return $selector === '' ? 'img' : $selector;
 }
 
-function extra_api_media_lightbox_register_assets()
+function exyone_extra_api_media_lightbox_register_assets()
 {
-    if (!extra_api_cfg_module_enabled('media_lightbox') || !function_exists('extra_api_assets_register')) {
+    if (!exyone_extra_api_cfg_module_enabled('media_lightbox') || !function_exists('exyone_extra_api_assets_register')) {
         return;
     }
 
-    $css = function_exists('extra_api_vendor_url') ? extra_api_vendor_url('fancybox/fancybox.css') : '';
-    $js = function_exists('extra_api_vendor_url') ? extra_api_vendor_url('fancybox/fancybox.js') : '';
-    extra_api_assets_register('media-lightbox-css', 'css', $css, 'header', array());
-    extra_api_assets_register('media-lightbox-js', 'js', $js, 'header', array('jquery'));
+    $css = function_exists('exyone_extra_api_vendor_url') ? exyone_extra_api_vendor_url('fancybox/fancybox.css') : '';
+    $js = function_exists('exyone_extra_api_vendor_url') ? exyone_extra_api_vendor_url('fancybox/fancybox.js') : '';
+    exyone_extra_api_assets_register('media-lightbox-css', 'css', $css, 'header', array());
+    exyone_extra_api_assets_register('media-lightbox-js', 'js', $js, 'header', array('jquery'));
 
-    $galleryJson = json_encode(extra_api_media_lightbox_gallery());
+    $galleryJson = json_encode(exyone_extra_api_media_lightbox_gallery());
     $init = "jQuery(document).ready(function(){jQuery('.fancybox[data-fancybox=" . $galleryJson . "]').fancybox();});";
-    extra_api_assets_register('media-lightbox-init', 'inline', $init, 'footer', array('jquery', 'media-lightbox-js'));
+    exyone_extra_api_assets_register('media-lightbox-init', 'inline', $init, 'footer', array('jquery', 'media-lightbox-js'));
 }
 
-function extra_api_media_lightbox_tag_matches_selector($tag, $selector)
+function exyone_extra_api_media_lightbox_tag_matches_selector($tag, $selector)
 {
     $selector = trim($selector);
     if ($selector === '' || strtolower($selector) === 'img') {
@@ -59,10 +59,10 @@ function extra_api_media_lightbox_tag_matches_selector($tag, $selector)
     return (bool)preg_match('/\b' . preg_quote($selector, '/') . '\b/i', $tag);
 }
 
-function extra_api_media_lightbox_wrap_tag($matches, $gallery, $selector)
+function exyone_extra_api_media_lightbox_wrap_tag($matches, $gallery, $selector)
 {
     $tag = $matches[0];
-    if (!extra_api_media_lightbox_tag_matches_selector($tag, $selector)) {
+    if (!exyone_extra_api_media_lightbox_tag_matches_selector($tag, $selector)) {
         return $tag;
     }
 
@@ -96,9 +96,9 @@ function extra_api_media_lightbox_wrap_tag($matches, $gallery, $selector)
         . $tail . '><img src=' . $href . ' /></a>';
 }
 
-function extra_api_media_lightbox_apply_post(&$template)
+function exyone_extra_api_media_lightbox_apply_post(&$template)
 {
-    if (!extra_api_cfg_module_enabled('media_lightbox')) {
+    if (!exyone_extra_api_cfg_module_enabled('media_lightbox')) {
         return;
     }
     if (!is_object($template) || !method_exists($template, 'GetTags')) {
@@ -109,13 +109,13 @@ function extra_api_media_lightbox_apply_post(&$template)
         return;
     }
 
-    $gallery = extra_api_media_lightbox_gallery();
-    $selector = extra_api_media_lightbox_selector();
+    $gallery = exyone_extra_api_media_lightbox_gallery();
+    $selector = exyone_extra_api_media_lightbox_selector();
     $pattern = "/<img(.*?)src=('|\")([^>]*).(bmp|gif|jpeg|jpg|png|swf|webp)('|\")(.*?)>/i";
     $content = preg_replace_callback(
         $pattern,
         function ($matches) use ($gallery, $selector) {
-            return extra_api_media_lightbox_wrap_tag($matches, $gallery, $selector);
+            return exyone_extra_api_media_lightbox_wrap_tag($matches, $gallery, $selector);
         },
         $article->Content
     );

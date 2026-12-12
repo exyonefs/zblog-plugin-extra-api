@@ -1,7 +1,7 @@
 <?php
 /**
  * Extra API 统一后台首页
- * 展示 extra_api_cfg_sections() 定义的全部能力域模块入口。
+ * 展示 exyone_extra_api_cfg_sections() 定义的全部能力域模块入口。
  */
 
 require_once dirname(__FILE__) . '/../../../../zb_system/function/c_system_base.php';
@@ -9,25 +9,25 @@ require_once dirname(__FILE__) . '/../../../../zb_system/function/c_system_admin
 
 $action = 'root';
 $zbp->Load();
-extra_api_admin_check();
+exyone_extra_api_admin_check();
 
-extra_api_admin_header('拓展工具箱');
+exyone_extra_api_admin_header('拓展工具箱');
 
 $toolMap = array(
     'database_console' => 'database',
     'file_explorer'    => 'files',
 );
-$sections = extra_api_cfg_sections();
+$sections = exyone_extra_api_cfg_sections();
 ?>
 <div id="divMain">
   <div class="divHeader">拓展工具箱</div>
   <div class="SubMenu"></div>
   <div id="divMain2">
-    <table class="extra-api-table">
+    <table class="exyone-extra-api-table">
       <thead>
         <tr>
           <th>模块</th>
-          <th class="extra-api-col-action">操作</th>
+          <th class="exyone-extra-api-col-action">操作</th>
         </tr>
       </thead>
       <tbody>
@@ -35,14 +35,14 @@ $sections = extra_api_cfg_sections();
           <?php if ($key === 'system') { continue; } ?>
           <tr>
             <td>
-              <div class="extra-api-table-title"><?php echo htmlspecialchars($section['label'], ENT_QUOTES, 'UTF-8'); ?><span class="extra-api-id"><?php echo htmlspecialchars($key, ENT_QUOTES, 'UTF-8'); ?></span></div>
-              <div class="extra-api-table-desc"><?php echo htmlspecialchars($section['desc'], ENT_QUOTES, 'UTF-8'); ?></div>
+              <div class="exyone-extra-api-table-title"><?php echo htmlspecialchars($section['label'], ENT_QUOTES, 'UTF-8'); ?><span class="exyone-extra-api-id"><?php echo htmlspecialchars($key, ENT_QUOTES, 'UTF-8'); ?></span></div>
+              <div class="exyone-extra-api-table-desc"><?php echo htmlspecialchars($section['desc'], ENT_QUOTES, 'UTF-8'); ?></div>
             </td>
-            <td class="extra-api-col-action">
+            <td class="exyone-extra-api-col-action">
               <?php if (isset($toolMap[$key])) { ?>
-                <a class="extra-api-btn" href="<?php echo htmlspecialchars(extra_api_tools_url($toolMap[$key]), ENT_QUOTES, 'UTF-8'); ?>">打开工具</a>
+                <a class="exyone-extra-api-btn" href="<?php echo htmlspecialchars(exyone_extra_api_tools_url($toolMap[$key]), ENT_QUOTES, 'UTF-8'); ?>">打开工具</a>
               <?php } ?>
-              <a class="extra-api-link" href="<?php echo htmlspecialchars(extra_api_settings_url($key), ENT_QUOTES, 'UTF-8'); ?>">设置</a>
+              <a class="exyone-extra-api-link" href="<?php echo htmlspecialchars(exyone_extra_api_settings_url($key), ENT_QUOTES, 'UTF-8'); ?>">设置</a>
             </td>
           </tr>
         <?php } ?>
@@ -51,4 +51,4 @@ $sections = extra_api_cfg_sections();
   </div>
 </div>
 <?php
-extra_api_admin_footer();
+exyone_extra_api_admin_footer();

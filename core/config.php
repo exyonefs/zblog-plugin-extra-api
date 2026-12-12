@@ -1,10 +1,10 @@
 <?php
 /**
  * Extra API 统一配置层
- * 所有模块共用 Config('extra_api')，键名使用 "模块.字段" 形式。
+ * 所有模块共用 Config('exyone_extra_api')，键名使用 "模块.字段" 形式。
  */
 
-function extra_api_cfg_sections()
+function exyone_extra_api_cfg_sections()
 {
     return array(
         'system' => array(
@@ -114,9 +114,9 @@ function extra_api_cfg_sections()
             'fields' => array(
                 array('key' => 'enabled', 'label' => '启用站点身份', 'type' => 'checkbox', 'default' => 1),
                 array('key' => 'favicon_enabled', 'label' => '启用站点 favicon', 'type' => 'checkbox', 'default' => 0),
-                array('key' => 'favicon_code', 'label' => 'favicon head 代码', 'type' => 'textarea', 'default' => '<link rel="shortcut icon" href="{$host}zb_users/plugin/extra_api/vendor/site_identity/favicon.ico" type="image/x-icon">'),
+                array('key' => 'favicon_code', 'label' => 'favicon head 代码', 'type' => 'textarea', 'default' => '<link rel="shortcut icon" href="{$host}zb_users/plugin/exyone_extra_api/vendor/site_identity/favicon.ico" type="image/x-icon">'),
                 array('key' => 'apple_enabled', 'label' => '启用苹果触摸图标', 'type' => 'checkbox', 'default' => 1),
-                array('key' => 'apple_code', 'label' => '苹果图标 head 代码', 'type' => 'textarea', 'default' => '<link rel="apple-touch-icon" href="{$host}zb_users/plugin/extra_api/vendor/site_identity/apple.png">'),
+                array('key' => 'apple_code', 'label' => '苹果图标 head 代码', 'type' => 'textarea', 'default' => '<link rel="apple-touch-icon" href="{$host}zb_users/plugin/exyone_extra_api/vendor/site_identity/apple.png">'),
                 array('key' => 'avatar_enabled', 'label' => '启用会员头像', 'type' => 'checkbox', 'default' => 1),
                 array('key' => 'avatar_prefer_upload', 'label' => '优先使用本地上传头像', 'type' => 'checkbox', 'default' => 1),
                 array('key' => 'avatar_default', 'label' => '默认头像样式', 'type' => 'text', 'default' => 'letter1'),
@@ -189,10 +189,10 @@ function extra_api_cfg_sections()
     );
 }
 
-function extra_api_cfg_defaults()
+function exyone_extra_api_cfg_defaults()
 {
     $defaults = array();
-    foreach (extra_api_cfg_sections() as $section => $def) {
+    foreach (exyone_extra_api_cfg_sections() as $section => $def) {
         foreach ($def['fields'] as $field) {
             $defaults[$section . '.' . $field['key']] = $field['default'];
         }
@@ -206,24 +206,24 @@ function extra_api_cfg_defaults()
  * 因此带 "." 的逻辑键必须先映射成只含 [0-9A-Za-z_-] 的存储键，
  * 否则写入与读取的键名不一致，保存后仍会读到默认值。
  */
-function extra_api_cfg_storage_key($key)
+function exyone_extra_api_cfg_storage_key($key)
 {
     return preg_replace('/[^0-9A-Za-z_-]/', '_', (string)$key);
 }
 
-function extra_api_cfg_get($key, $default = null)
+function exyone_extra_api_cfg_get($key, $default = null)
 {
     global $zbp;
     $logicalKey = (string)$key;
-    $defaults = extra_api_cfg_defaults();
+    $defaults = exyone_extra_api_cfg_defaults();
     if ($default === null && array_key_exists($logicalKey, $defaults)) {
         $default = $defaults[$logicalKey];
     }
     if (!isset($zbp) || !is_object($zbp)) {
         return $default;
     }
-    $key = extra_api_cfg_storage_key($logicalKey);
-    $name = 'extra_api';
+    $key = exyone_extra_api_cfg_storage_key($logicalKey);
+    $name = 'exyone_extra_api';
     if (method_exists($zbp, 'HasConfig') && !$zbp->HasConfig($name)) {
         return $default;
     }
@@ -239,35 +239,35 @@ function extra_api_cfg_get($key, $default = null)
     return $default;
 }
 
-function extra_api_cfg_set($key, $value)
+function exyone_extra_api_cfg_set($key, $value)
 {
     global $zbp;
     if (!isset($zbp) || !is_object($zbp)) {
         return;
     }
-    $cfg = $zbp->Config('extra_api');
-    $cfg->{extra_api_cfg_storage_key($key)} = $value;
+    $cfg = $zbp->Config('exyone_extra_api');
+    $cfg->{exyone_extra_api_cfg_storage_key($key)} = $value;
 }
 
-function extra_api_cfg_save()
+function exyone_extra_api_cfg_save()
 {
     global $zbp;
     if (isset($zbp) && is_object($zbp)) {
-        $zbp->SaveConfig('extra_api');
+        $zbp->SaveConfig('exyone_extra_api');
     }
 }
 
-function extra_api_cfg_module_enabled($module)
+function exyone_extra_api_cfg_module_enabled($module)
 {
-    return extra_api_cfg_get($module . '.enabled', 1) == 1;
+    return exyone_extra_api_cfg_get($module . '.enabled', 1) == 1;
 }
 
-function extra_api_cfg_bool($value)
+function exyone_extra_api_cfg_bool($value)
 {
     return ($value === true || $value === 1 || $value === '1' || $value === 'true' || $value === 'on') ? '1' : '0';
 }
 
-function extra_api_cfg_legacy_map()
+function exyone_extra_api_cfg_legacy_map()
 {
     return array(
         'HTML_Compression' => array(
@@ -325,17 +325,17 @@ function extra_api_cfg_legacy_map()
     );
 }
 
-function extra_api_cfg_migrate_legacy()
+function exyone_extra_api_cfg_migrate_legacy()
 {
     global $zbp;
     if (!isset($zbp) || !is_object($zbp)) {
         return;
     }
-    if (extra_api_cfg_get('system.migration_version', 0) >= 1) {
+    if (exyone_extra_api_cfg_get('system.migration_version', 0) >= 1) {
         return;
     }
-    $defaults = extra_api_cfg_defaults();
-    foreach (extra_api_cfg_legacy_map() as $oldSection => $map) {
+    $defaults = exyone_extra_api_cfg_defaults();
+    foreach (exyone_extra_api_cfg_legacy_map() as $oldSection => $map) {
         if (!method_exists($zbp, 'HasConfig') || !$zbp->HasConfig($oldSection)) {
             continue;
         }
@@ -349,14 +349,14 @@ function extra_api_cfg_migrate_legacy()
                 continue;
             }
             if (isset($defaults[$newKey]) && is_numeric($defaults[$newKey]) && !is_numeric($value)) {
-                $value = extra_api_cfg_bool($value);
+                $value = exyone_extra_api_cfg_bool($value);
             }
-            extra_api_cfg_set($newKey, $value);
+            exyone_extra_api_cfg_set($newKey, $value);
         }
         if (method_exists($zbp, 'DelConfig')) {
             $zbp->DelConfig($oldSection);
         }
     }
-    extra_api_cfg_set('system.migration_version', 1);
-    extra_api_cfg_save();
+    exyone_extra_api_cfg_set('system.migration_version', 1);
+    exyone_extra_api_cfg_save();
 }

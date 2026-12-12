@@ -11,7 +11,7 @@ if (!$zbp->CheckRights('root')) {
     $zbp->ShowError(6);
     die();
 }
-if (!$zbp->CheckPlugin('extra_api')) {
+if (!$zbp->CheckPlugin('exyone_extra_api')) {
     ob_end_clean();
     $zbp->ShowError(48);
     die();

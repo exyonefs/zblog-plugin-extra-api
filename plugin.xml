@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <plugin version="php">
-<id>extra_api</id>
+<id>exyone_extra_api</id>
 <name>Extra API</name>
 <url>https://blog.exyon.ee</url>
 <note>整合来源：adminer（Adminer 4.17.1 / 5.5.1 单文件引擎）、cmt2rss（RSS 获取评论通知）、erx_Favicon（Favicon 站标设置）、fancybox（fancyBox 3.1.20 图片灯箱）、HTML_Compression（HTML 代码压缩）、mo_sitemap（sitemap 网站地图生成器）、mz_AutoAlias（「水水」文章自动别名）、mz_PrettyFeed（「水水」Feed / RSS 美化）、sf_img1（缩略图插件）、TinyFileManager（迷你文件管理器）、usebreakid（使用空缺 ID）、WeAvatar（头像服务）；以上原插件全部可以在 Z-BlogPHP 官方应用商店搜索到。除此之外，参考了 Halo 的 extra-api 插件 v3.1.11 源码与 Finder API 设计。</note>

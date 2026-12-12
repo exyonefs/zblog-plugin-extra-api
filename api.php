@@ -9,4 +9,4 @@ $zbp->Load();
 
 require_once dirname(__FILE__) . '/core/api.php';
 
-extra_api_api_dispatch();
+exyone_extra_api_api_dispatch();

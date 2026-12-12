@@ -1,40 +1,40 @@
 <?php
 /**
  * 站点身份模块：合并旧 erx_Favicon 与 WeAvatar。
- * 不读取旧 Config，所有配置统一走 extra_api_cfg_get('site_identity.*')。
- * 兼容 PHP 5.6，函数前缀统一为 extra_api_site_identity_。
+ * 不读取旧 Config，所有配置统一走 exyone_extra_api_cfg_get('site_identity.*')。
+ * 兼容 PHP 5.6，函数前缀统一为 exyone_extra_api_site_identity_。
  */
 
-function extra_api_site_identity_register_assets()
+function exyone_extra_api_site_identity_register_assets()
 {
     global $zbp;
 
-    if (!extra_api_cfg_module_enabled('site_identity') || !function_exists('extra_api_assets_register')) {
+    if (!exyone_extra_api_cfg_module_enabled('site_identity') || !function_exists('exyone_extra_api_assets_register')) {
         return;
     }
 
     $host = (isset($zbp) && is_object($zbp) && isset($zbp->host)) ? rtrim($zbp->host, '/') . '/' : '';
     $items = array(
-        array('extra-api-site-favicon', 'favicon_enabled', 'favicon_code'),
-        array('extra-api-site-apple', 'apple_enabled', 'apple_code'),
+        array('exyone-extra-api-site-favicon', 'favicon_enabled', 'favicon_code'),
+        array('exyone-extra-api-site-apple', 'apple_enabled', 'apple_code'),
     );
 
     foreach ($items as $item) {
-        if (extra_api_cfg_get('site_identity.' . $item[1], 0) != 1) {
+        if (exyone_extra_api_cfg_get('site_identity.' . $item[1], 0) != 1) {
             continue;
         }
-        $code = (string)extra_api_cfg_get('site_identity.' . $item[2], '');
+        $code = (string)exyone_extra_api_cfg_get('site_identity.' . $item[2], '');
         if ($code === '') {
             continue;
         }
         // assets_print 会以 '<' 开头的 src 原样输出，因此 CSS 类型也可用于 head 声明标签。
         $code = str_replace('{$host}', $host, $code);
-        extra_api_assets_register($item[0], 'css', $code, 'header');
+        exyone_extra_api_assets_register($item[0], 'css', $code, 'header');
     }
 }
 
 /** 取名称首字符，兼容未开启 mbstring 的环境。 */
-function extra_api_site_identity_first_char($name)
+function exyone_extra_api_site_identity_first_char($name)
 {
     $name = (string)$name;
     if ($name === '') {
@@ -48,11 +48,11 @@ function extra_api_site_identity_first_char($name)
 }
 
 /** 按邮箱与配置生成 WeAvatar 地址。 */
-function extra_api_site_identity_avatar_url($email, $name = '')
+function exyone_extra_api_site_identity_avatar_url($email, $name = '')
 {
     $api = 'https://weavatar.com/avatar/';
     $hash = md5((string)$email);
-    $default = (string)extra_api_cfg_get('site_identity.avatar_default', 'letter1');
+    $default = (string)exyone_extra_api_cfg_get('site_identity.avatar_default', 'letter1');
     $name = (string)$name;
 
     switch ($default) {
@@ -68,11 +68,11 @@ function extra_api_site_identity_avatar_url($email, $name = '')
             break;
         case 'letter1':
         default:
-            $query = '?d=letter&letter=' . extra_api_site_identity_first_char($name);
+            $query = '?d=letter&letter=' . exyone_extra_api_site_identity_first_char($name);
             break;
     }
 
-    $size = (int)extra_api_cfg_get('site_identity.avatar_size', 60);
+    $size = (int)exyone_extra_api_cfg_get('site_identity.avatar_size', 60);
     if ($size <= 0) {
         $size = 60;
     }
@@ -81,7 +81,7 @@ function extra_api_site_identity_avatar_url($email, $name = '')
 }
 
 /** Filter_Plugin_Member_Avatar 回调：本地上传头像优先，否则使用 WeAvatar。 */
-function extra_api_site_identity_avatar($member)
+function exyone_extra_api_site_identity_avatar($member)
 {
     global $zbp;
 
@@ -89,7 +89,7 @@ function extra_api_site_identity_avatar($member)
         return '';
     }
 
-    $preferUpload = extra_api_cfg_get('site_identity.avatar_prefer_upload', 1);
+    $preferUpload = exyone_extra_api_cfg_get('site_identity.avatar_prefer_upload', 1);
     $preferUpload = ($preferUpload === true || $preferUpload == 1
         || $preferUpload === 'open' || $preferUpload === 'on' || $preferUpload === 'true');
 
@@ -109,14 +109,14 @@ function extra_api_site_identity_avatar($member)
         $name = $member->Name;
     }
 
-    return extra_api_site_identity_avatar_url($email, $name);
+    return exyone_extra_api_site_identity_avatar_url($email, $name);
 }
 
 /** 读取 API 请求参数，兼容统一 API 层不可用的场景。 */
-function extra_api_site_identity_request_param($key)
+function exyone_extra_api_site_identity_request_param($key)
 {
-    if (function_exists('extra_api_api_param')) {
-        return extra_api_api_param($key);
+    if (function_exists('exyone_extra_api_api_param')) {
+        return exyone_extra_api_api_param($key);
     }
     if (function_exists('GetVars')) {
         $value = GetVars($key, 'GET');
@@ -135,16 +135,16 @@ function extra_api_site_identity_request_param($key)
 }
 
 /** API: site_identity.avatar，接受 id 或 email，返回头像 URL。 */
-function extra_api_site_identity_api_avatar()
+function exyone_extra_api_site_identity_api_avatar()
 {
     global $zbp;
 
-    if (!extra_api_cfg_module_enabled('site_identity') || extra_api_cfg_get('site_identity.avatar_enabled', 1) != 1) {
+    if (!exyone_extra_api_cfg_module_enabled('site_identity') || exyone_extra_api_cfg_get('site_identity.avatar_enabled', 1) != 1) {
         return '';
     }
 
-    $id = extra_api_site_identity_request_param('id');
-    $email = extra_api_site_identity_request_param('email');
+    $id = exyone_extra_api_site_identity_request_param('id');
+    $email = exyone_extra_api_site_identity_request_param('email');
     $member = null;
 
     if ($id !== null && $id !== '' && isset($zbp) && is_object($zbp)
@@ -152,7 +152,7 @@ function extra_api_site_identity_api_avatar()
         $member = $zbp->GetMemberByID((int)$id);
     }
     if (is_object($member)) {
-        return extra_api_site_identity_avatar($member);
+        return exyone_extra_api_site_identity_avatar($member);
     }
 
     if ($email === null || $email === '') {
@@ -162,9 +162,9 @@ function extra_api_site_identity_api_avatar()
     if (isset($zbp) && is_object($zbp) && method_exists($zbp, 'GetMemberByEmail')) {
         $member = $zbp->GetMemberByEmail($email);
         if (is_object($member)) {
-            return extra_api_site_identity_avatar($member);
+            return exyone_extra_api_site_identity_avatar($member);
         }
     }
 
-    return extra_api_site_identity_avatar_url($email, $email);
+    return exyone_extra_api_site_identity_avatar_url($email, $email);
 }
